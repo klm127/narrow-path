@@ -1,0 +1,27 @@
+{
+	"compilerOptions": {
+		"baseUrl": ".",
+		"strict": true,
+		"target": "esnext",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"jsx": "preserve",
+		"jsxImportSource": "react",
+		"types": ["vite/client"],
+		"useDefineForClassFields": true,
+		"noImplicitAny": false,
+		"isolatedModules": true,
+		"declaration": true,
+		"noEmit": false,
+		"lib": ["DOM", "DOM.Iterable", "ESNext"],
+		"allowJs": true,
+		"skipLibCheck": false,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"paths": {
+			"@/*": ["src/*"]
+		}
+	},
+	"include": ["src", "**/*.ts", "**/*.tsx", "index.js"],
+	"exclude": ["node_modules", "dist"]
+}

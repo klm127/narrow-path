@@ -1,0 +1,52 @@
+import { ErrorBoundary } from "@/fixture/common/ErrorBoundary"
+import { TestComponent } from "@/lib/testComponent"
+import { Route, Switch } from "wouter"
+import "./fixture.page.css"
+import { PropsWithChildren } from "react"
+import { Page_FloaterTest } from "./pages/page.floater-test"
+import { Page_PortalTest } from "./pages/page.portal-test"
+import { Page_OverlayTest } from "./pages/page.overlay-test"
+
+const routes = {
+	"/FloaterTest": Page_FloaterTest,
+	"/PortalTest": Page_PortalTest,
+	"/OverlayTest": Page_OverlayTest,
+}
+
+export function FixtureRouter() {
+	return (
+		<ErrorBoundary>
+			<Switch>
+				{Object.entries(routes).map(([path, Component], index) => {
+					return (
+						<Route path={path} key={index}>
+							<FixturePage>
+								<Component />
+							</FixturePage>
+						</Route>
+					)
+				})}
+				<Route path="/">
+					<FixturePage />
+				</Route>
+			</Switch>
+		</ErrorBoundary>
+	)
+}
+
+export function FixturePage(props: PropsWithChildren) {
+	return (
+		<>
+			<nav className="sidebar">
+				{Object.entries(routes).map(([path, Component], index) => {
+					return (
+						<a href={path} key={index}>
+							{path}
+						</a>
+					)
+				})}
+			</nav>
+			<article className="content">{props.children}</article>
+		</>
+	)
+}
