@@ -1,6 +1,7 @@
-import Overlay from "@/lib/components/Overlay"
 import Portal from "../../lib/components/Portal"
 import { useState } from "react"
+import Target from "@/lib/components/Target/Target"
+import Overlay from "@/lib/components/Overlay"
 
 export function Page_OverlayTest() {
 	const [target, setTarget] = useState<string>("#test-2")
@@ -54,12 +55,17 @@ export function Page_OverlayTest() {
 			<button onClick={() => setTarget("#col-1")}>
 				overlay to first column
 			</button>
-			<Portal>
-				<Overlay blockClicks={false}>
-					<Overlay.CutoutTarget query={target} />
-					<Overlay.ScrollWatch target={"#scroll-div"} />
+			<Target>
+				<Target.Query>{target}</Target.Query>
+				<Target.Query>#col-1</Target.Query>
+				<Target.Query>.sidebar</Target.Query>
+				<Target.ScrollWatch>#scroll-div</Target.ScrollWatch>
+				<Overlay>
+					<Overlay.Color>rgba(0,0,100, 0.5)</Overlay.Color>
+					<Overlay.Spotlights />
+					<Overlay.ClickBlocker />
 				</Overlay>
-			</Portal>
+			</Target>
 		</div>
 	)
 }
