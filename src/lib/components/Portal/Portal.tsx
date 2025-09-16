@@ -1,4 +1,5 @@
 import { PropsWithChildren, useEffect, useRef } from "react"
+import { createPortal } from "react-dom"
 
 type PortalProps = {
 	/** Set the zIndex of the portal. Default 1000. */
@@ -6,22 +7,12 @@ type PortalProps = {
 } & PropsWithChildren
 
 export default function Portal(props: PortalProps) {
-	const divRef = useRef<HTMLDivElement | null>(null)
 	const { zIndex = 1000, children } = props
 
-	useEffect(() => {
-		if (divRef.current) {
-			if (divRef.current.parentElement !== document.body) {
-				document.body.appendChild(divRef.current)
-			}
-		}
-	}, [divRef.current])
-
-	return (
+	const portalContent = (
 		<div
-			ref={divRef}
 			style={{
-				position: "absolute",
+				position: "fixed",
 				top: 0,
 				left: 0,
 				width: "100vw",
@@ -33,4 +24,6 @@ export default function Portal(props: PortalProps) {
 			{children}
 		</div>
 	)
+
+	return createPortal(portalContent, document.body)
 }

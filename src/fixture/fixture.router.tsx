@@ -7,9 +7,10 @@ import { Page_FloaterTest } from "./pages/page.floater-test"
 import { Page_PortalTest } from "./pages/page.portal-test"
 import { Page_OverlayTest } from "./pages/page.overlay-test"
 import { Page_RightPathDefault } from "./pages/page.right-path"
+import { Page_MyFloaterTest } from "./pages/pages.my-floater-test"
 
 const routes = {
-	"/FloaterTest": Page_FloaterTest,
+	"/FloaterTest": Page_MyFloaterTest,
 	"/PortalTest": Page_PortalTest,
 	"/OverlayTest": Page_OverlayTest,
 	"/RightPathDefault": Page_RightPathDefault,

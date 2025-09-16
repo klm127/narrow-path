@@ -6,6 +6,7 @@ import {
 	TOverlayMouseFunction,
 } from "./overlay.context"
 import { useZIndex } from "../contexts/z-index.contex"
+import { createPortal } from "react-dom"
 
 /** Blocks clicks outside the spotlight areas by recursively placing divs.*/
 
@@ -36,40 +37,65 @@ export function OverlayClickBlocker(props: TOverlayClickBlockerProps) {
 
 	const z = useZIndex()
 
-	useEffect(() => {
-		if (props.disallowSpotlightClicks) return
+	// useEffect(() => {
+	// 	if (props.disallowSpotlightClicks) return
 
-		const els: HTMLDivElement[] = []
+	// 	const els: HTMLDivElement[] = []
 
-		for (let r of clickBlockRegions) {
-			const el = document.createElement("div")
-			els.push(el)
-			el.style = `position:fixed; left:${r.x}px; top:${r.y}px; width:${r.width}px; height:${r.height}px; background:transparent; pointer-events:auto; z-index: ${z.zIndex}; user-select:none;`
-			document.body.appendChild(el)
-		}
+	// 	for (let r of clickBlockRegions) {
+	// 		const el = document.createElement("div")
+	// 		els.push(el)
+	// 		el.style = `position:fixed; left:${r.x}px; top:${r.y}px; width:${r.width}px; height:${r.height}px; background:transparent; pointer-events:auto; z-index: ${z.zIndex}; user-select:none;`
+	// 		document.body.appendChild(el)
+	// 	}
 
-		return () => {
-			for (let el of els) {
-				el.remove()
-			}
-		}
-	}, [clickBlockRegions, props.disallowSpotlightClicks, z.zIndex])
+	// 	return () => {
+	// 		for (let el of els) {
+	// 			el.remove()
+	// 		}
+	// 	}
+	// }, [clickBlockRegions, props.disallowSpotlightClicks, z.zIndex])
 
-	return props.disallowSpotlightClicks ? (
-		<div
-			style={{
-				position: "fixed",
-				top: 0,
-				left: 0,
-				width: "100vw",
-				height: "100vh",
-				pointerEvents: "auto",
-				zIndex: z.zIndex,
-				background: "transparent",
-				userSelect: "none",
-			}}
-		></div>
-	) : null
+	const content = () => {
+		return props.disallowSpotlightClicks ? (
+			<div
+				style={{
+					position: "fixed",
+					top: 0,
+					left: 0,
+					width: "100vw",
+					height: "100vh",
+					pointerEvents: "auto",
+					zIndex: z.zIndex - 1,
+					background: "transparent",
+					userSelect: "none",
+				}}
+			></div>
+		) : (
+			<>
+				{clickBlockRegions.map((r, i) => {
+					return (
+						<div
+							key={i}
+							style={{
+								position: "fixed",
+								left: r.x,
+								top: r.y,
+								width: r.width,
+								height: r.height,
+								background: "transparent",
+								pointerEvents: "auto",
+								zIndex: z.zIndex - 1,
+								userSelect: "none",
+							}}
+						></div>
+					)
+				})}
+			</>
+		)
+	}
+
+	return createPortal(content(), document.body)
 }
 
 type Box = { x: number; y: number; width: number; height: number }
