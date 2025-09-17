@@ -90,6 +90,7 @@ export function useScreenTargetsProvider() {
 		removeTarget,
 		/** trigger a bounding box update for all targets */
 		update,
+		updateTrigger,
 	}
 }
 

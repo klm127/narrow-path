@@ -13,6 +13,7 @@ export function OverlaySpotlights() {
 
 		const draw: TOverlayDrawingFunction = (ctx) => {
 			for (let b of targets.boxes) {
+				// console.log("target bbox", b)
 				ctx.clearRect(b.x, b.y, b.width, b.height)
 			}
 		}
