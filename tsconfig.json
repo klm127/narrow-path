@@ -12,16 +12,16 @@
 		"noImplicitAny": false,
 		"isolatedModules": true,
 		"declaration": true,
-		"noEmit": false,
+		"noEmit": true,
 		"lib": ["DOM", "DOM.Iterable", "ESNext"],
 		"allowJs": true,
-		"skipLibCheck": false,
+		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
 		"resolveJsonModule": true,
 		"paths": {
 			"@/*": ["src/*"]
 		}
 	},
-	"include": ["src", "**/*.ts", "**/*.tsx", "index.js"],
+	"include": ["src/**/*", "index.js"],
 	"exclude": ["node_modules", "dist"]
 }
