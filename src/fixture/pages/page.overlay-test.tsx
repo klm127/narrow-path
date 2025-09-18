@@ -31,7 +31,6 @@ export function Page_OverlayTest() {
 					<Target.Query>#col2</Target.Query>
 					<Target.ScrollWatch>#table-container</Target.ScrollWatch>
 				</Target.Area>
-				<Target.ScrollWatch>#scroll-div</Target.ScrollWatch>
 				<Overlay>
 					<Overlay.Color>rgba(0,0,100, 0.5)</Overlay.Color>
 					<Overlay.Spotlights />

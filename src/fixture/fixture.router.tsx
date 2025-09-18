@@ -9,6 +9,7 @@ import { Page_RightPathDefault } from "./pages/page.right-path"
 import { Page_MyFloaterTest } from "./pages/pages.my-floater-test"
 import { Page_PopperTest } from "./pages/page.popper-test"
 import { Page_PopperWrap } from "./pages/page.popper-wrap-test"
+import { Page_StepperTest } from "./pages/page.stepper-test"
 
 const routes = {
 	"/FloaterTest": Page_MyFloaterTest,
@@ -17,6 +18,7 @@ const routes = {
 	"/RightPathDefault": Page_RightPathDefault,
 	"/PopperTest": Page_PopperTest,
 	"/PopperWrap": Page_PopperWrap,
+	"/Stepper": Page_StepperTest,
 }
 
 export function FixtureRouter() {

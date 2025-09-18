@@ -2,9 +2,6 @@ import { createContext, useEffect, useState } from "react"
 import { TPopupComponent } from "./floater.types"
 import { FloaterDefaultPopup } from "./FloaterDefaultPopup"
 
-console.log("FloaterDefaultPopup import:", FloaterDefaultPopup)
-console.log("Floater Default Popup type", typeof FloaterDefaultPopup)
-
 export function useFloaterProvider() {
 	const [popupComponent, setPopupComponent] = useState<TPopupComponent>(
 		() => FloaterDefaultPopup
