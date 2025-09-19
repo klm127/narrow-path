@@ -2,6 +2,7 @@ import { useContext, useEffect } from "react"
 import { StepperContext, TStepperContext } from "./stepper.context"
 import Portal from "../Portal"
 
+/** An internally used debug component to describe some stuff about the stepper.  */
 export function StepperDebug<Ctx>() {
 	const ctx = useContext(StepperContext) as TStepperContext<Ctx>
 

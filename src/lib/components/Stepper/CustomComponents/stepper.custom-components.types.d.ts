@@ -5,7 +5,7 @@ import { JSX, PropsWithChildren } from "react"
 import { TStepperContext } from "../stepper.context"
 
 export type TStepperContentComponentProps<Ctx> = {
-	customCtx: Ctx
+	custom_ctx: Ctx
 	data: Omit<
 		TStepRaw<Ctx>,
 		"onBeforeEnter" | "onAfterEnter" | "onBeforeExit" | "onAfterExit"

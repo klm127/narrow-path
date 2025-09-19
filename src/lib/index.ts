@@ -1,3 +1,7 @@
-import { TestComponent } from "./testComponent"
+export type * from "./components"
 
-export { TestComponent }
+import { waitForElementToQuery } from "./util/waitForElement"
+
+export { default as createStepper } from "./components"
+
+export { waitForElementToQuery }

@@ -12,6 +12,7 @@ import { useScreenTargetsProvider } from "./screenTarget.context"
 import { ScrollWatch } from "./ScrollWatch"
 import { WarningContext } from "../contexts/warning.context"
 import { createPortal } from "react-dom"
+import { TimedWatch } from "./TimedWatch"
 
 /**
  * Namespace for Target components. Calling the default Target component will render its children within a ScreenTargetsProvider if one is not already present. Generally you will want something else to be the provider.
@@ -33,6 +34,9 @@ const Target = Object.assign(TargetDefault, {
 	ScrollWatch: ScrollWatch,
 
 	Area: TargetArea,
+
+	/** More performance-intensive, but useful for tracking animations. Updates every N milliseconds. */
+	TimedWatch: TimedWatch,
 })
 
 export default Target

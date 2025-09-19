@@ -22,6 +22,7 @@ export class Step<Ctx> {
 		this._groupState = groupState
 		this.Target = this.Target.bind(this)
 		this.ScrollWatch = this.ScrollWatch.bind(this)
+		this.IntervalWatch = this.IntervalWatch.bind(this)
 	}
 
 	/*
@@ -78,19 +79,19 @@ export class Step<Ctx> {
 	}
 
 	ScrollWatch() {
-		if (!this._raw.scollWatch) {
+		if (!this._raw.scrollWatch) {
 			return null
 		}
-		if (Array.isArray(this._raw.scollWatch)) {
+		if (Array.isArray(this._raw.scrollWatch)) {
 			return (
 				<>
-					{this._raw.scollWatch.map((v, i) => (
+					{this._raw.scrollWatch.map((v, i) => (
 						<Target.ScrollWatch key={i}>{v}</Target.ScrollWatch>
 					))}
 				</>
 			)
 		} else {
-			return <Target.ScrollWatch>{this._raw.scollWatch}</Target.ScrollWatch>
+			return <Target.ScrollWatch>{this._raw.scrollWatch}</Target.ScrollWatch>
 		}
 	}
 
@@ -107,6 +108,17 @@ export class Step<Ctx> {
 						</Target.Area>
 					)
 				}
+			}
+		}
+		return null
+	}
+
+	IntervalWatch() {
+		if (this._raw.intervalWatch) {
+			if (this._raw.intervalWatch === true) {
+				return <Target.TimedWatch />
+			} else if (this._raw.intervalWatch > 0) {
+				return <Target.TimedWatch interval={this._raw.intervalWatch} />
 			}
 		}
 		return null

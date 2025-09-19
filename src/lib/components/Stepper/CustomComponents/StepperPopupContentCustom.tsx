@@ -5,6 +5,7 @@ import { TStepperContentComponent } from "./stepper.custom-components.types"
 type TProps<TCtx> = {
 	children: TStepperContentComponent<TCtx>
 }
+/** Define a custom component for the popup content. */
 export function StepperPopupContentCustom<TCtx>(props: TProps<TCtx>) {
 	const ctx = useContext(StepperContentComponentContext)
 

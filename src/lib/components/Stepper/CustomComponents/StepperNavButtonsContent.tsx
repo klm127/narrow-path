@@ -24,7 +24,7 @@ export function StepperNavContent() {
 	}
 	return (
 		<component_ctx.NavButtonsComponent
-			customCtx={stpper_ctx.ctx}
+			custom_ctx={stpper_ctx.ctx}
 			stepper={stpper_ctx}
 			data={stpper_ctx.activeStep?.data}
 			target={targ_ctx.boxes[0]}

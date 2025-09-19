@@ -8,10 +8,6 @@ export function useStepperContentComponentContextProvider() {
 		TStepperContentComponent<any>
 	>(() => StepperPopupContentDefault)
 
-	useEffect(() => {
-		console.log("PopupContentComponent changed", PopupContentComponent)
-	}, [PopupContentComponent])
-
 	const [NavButtonsComponent, setNavButtonsComponent] = useState<
 		TStepperContentComponent<any>
 	>(() => StepperNavButtonsDefault)

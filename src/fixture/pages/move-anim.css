@@ -1,0 +1,14 @@
+@keyframes moveSideToSide {
+	from {
+		left: 0px;
+	}
+	to {
+		left: 100px;
+	}
+}
+
+.sideMoving {
+	top: 0px;
+	position: absolute;
+	animation: moveSideToSide 2s infinite alternate;
+}

@@ -6,7 +6,8 @@ import {
 import { makeComponentPart } from "./makeComponentPart"
 import { StepperNavCustom } from "./StepperNavButtonsCustom"
 
-type TStepperNavButtonsStyledComponentFactoryProps<TCtx> = {
+/** Props for the styled navigation buttons factory. */
+export type TStepperNavButtonsStyledComponentFactoryProps<TCtx> = {
 	container?: string | CSSProperties | TStepperContentComponent<TCtx>
 	waiting?: string | CSSProperties | TStepperContentComponent<TCtx> | null
 	title?: string | CSSProperties | TStepperContentComponent<TCtx> | null
@@ -21,6 +22,9 @@ type TStepperNavButtonsStyledComponentFactoryProps<TCtx> = {
 	exitButton?: string | CSSProperties | TStepperContentComponent<TCtx> | null
 }
 
+/**
+ * Create a custom component for the stepper navigation buttons using styled components or inline styles. For each prop, you can provide either a string (which will be used as the className), a CSSProperties object (which will be applied as inline styles), or a custom component function that receives the stepper context and props.
+ */
 export function StepperNavButtonsStyledComponentFactory<TCtx>(
 	props: TStepperNavButtonsStyledComponentFactoryProps<TCtx>
 ) {

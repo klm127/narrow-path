@@ -12,6 +12,7 @@ export function StepperTargeter(props: TProps) {
 		<>
 			<stepper_ctx.activeStep.Target />
 			<stepper_ctx.activeStep.ScrollWatch />
+			<stepper_ctx.activeStep.IntervalWatch />
 		</>
 	) : null
 }

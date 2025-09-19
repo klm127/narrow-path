@@ -6,6 +6,9 @@ type PortalProps = {
 	zIndex?: number
 } & PropsWithChildren
 
+/**
+ * Portal to document body with the given Z index.
+ */
 export default function Portal(props: PortalProps) {
 	const { zIndex = 1000, children } = props
 

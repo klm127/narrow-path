@@ -27,7 +27,7 @@ export function StepperPopupContent() {
 
 	return (
 		<component_ctx.PopupContentComponent
-			customCtx={stpper_ctx.ctx}
+			custom_ctx={stpper_ctx.ctx}
 			stepper={stpper_ctx}
 			data={stpper_ctx.activeStep?.data}
 			target={targ_ctx.boxes[0]}

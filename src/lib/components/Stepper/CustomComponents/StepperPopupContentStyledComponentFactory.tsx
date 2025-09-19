@@ -6,7 +6,8 @@ import {
 import { StepperPopupContentCustom } from "./StepperPopupContentCustom"
 import { makeComponentPart } from "./makeComponentPart"
 
-type TStepperPopupContentStyledComponentFactoryProps<TCtx> = {
+/** Props for the styled popup content factory. */
+export type TStepperPopupContentStyledComponentFactoryProps<TCtx> = {
 	container?: string | CSSProperties | TStepperContentComponent<TCtx>
 	title?: string | CSSProperties | TStepperContentComponent<TCtx> | null
 	description?: string | CSSProperties | TStepperContentComponent<TCtx> | null
@@ -14,7 +15,6 @@ type TStepperPopupContentStyledComponentFactoryProps<TCtx> = {
 	nextButton?: string | CSSProperties | TStepperContentComponent<TCtx> | null
 	prevButton?: string | CSSProperties | TStepperContentComponent<TCtx> | null
 	restartButton?: string | CSSProperties | TStepperContentComponent<TCtx> | null
-	arrowProps?: string | CSSProperties | TStepperContentComponent<TCtx> | null
 }
 
 export function StepperPopupContentStyledComponentFactory<TCtx>(
@@ -40,18 +40,24 @@ export function StepperPopupContentStyledComponentFactory<TCtx>(
 
 	const ButtonContainer = makeComponentPart<TCtx, "div">("div", {
 		display: "flex",
-		justifyContent: "space-between",
+		justifyContent: "center",
 		marginTop: "10px",
 	})
 
 	const NextButton = makeComponentPart<TCtx, "button">(
 		"button",
-		props.nextButton
+		props.nextButton,
+		{
+			marginRight: "15px",
+		}
 	)
 
 	const PrevButton = makeComponentPart<TCtx, "button">(
 		"button",
-		props.prevButton
+		props.prevButton,
+		{
+			marginLeft: "15px",
+		}
 	)
 
 	const CloseButton = makeComponentPart<TCtx, "button">(
@@ -63,8 +69,6 @@ export function StepperPopupContentStyledComponentFactory<TCtx>(
 		"button",
 		props.restartButton
 	)
-
-	const ArrowComponent = makeComponentPart<TCtx, "div">("div", props.arrowProps)
 
 	return (
 		<StepperPopupContentCustom<TCtx>>
@@ -84,24 +88,20 @@ export function StepperPopupContentStyledComponentFactory<TCtx>(
 								>
 									Close
 								</CloseButton>
-								{props.stepper.index > 0 ? (
-									<PrevButton
-										onClick={props.stepper.prev}
-										disabled={props.stepper.waiting}
-										{...props}
-									>
-										Prev
-									</PrevButton>
-								) : null}
-								{!props.stepper.onLastStep ? (
-									<NextButton
-										disabled={props.stepper.waiting}
-										onClick={props.stepper.next}
-										{...props}
-									>
-										Next
-									</NextButton>
-								) : null}
+								<PrevButton
+									onClick={props.stepper.prev}
+									disabled={props.stepper.waiting || props.stepper.index === 0}
+									{...props}
+								>
+									Prev
+								</PrevButton>
+								<NextButton
+									disabled={props.stepper.waiting || props.stepper.onLastStep}
+									onClick={props.stepper.next}
+									{...props}
+								>
+									Next
+								</NextButton>
 								<Restartbutton {...props} onClick={props.stepper.restart}>
 									Restart
 								</Restartbutton>

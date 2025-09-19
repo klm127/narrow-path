@@ -18,41 +18,46 @@ import {
 import { StepperPopupContent } from "./CustomComponents/StepperPopupContent"
 import { StepperNavContent } from "./CustomComponents/StepperNavButtonsContent"
 
-/*
-
-Factory pattern typing
-
-export function createStep<T>() {
-  return Object.assign(
-    (props: { type: T } & PropsWithChildren) => StepBase(props),
-    { StepInner: () => StepInner<T>() }
-  )
-}
-
-
-*/
-
-type TStepperBaseProps<Ctx> = {
+/**
+ * Base props for the stepper component.
+ */
+export type TStepperBaseProps<Ctx> = {
 	context: Ctx
+	/** Array of steps and group states. */
 	steps: TValidStepEntry<Ctx>[]
+	/** Your controlled running state. */
 	running: boolean
+	/** Your controlled running state setter. */
+	setRunning: (to: boolean) => void
+	/** Color string for overlay. */
+	overlayColor?: string
+	/** Whether to block clicks on the overlay area. Default false. */
+	blockOverlay?: boolean
+	/** Prevents user from clicking the spotlighted area. Default false. */
+	disallowSpotlightClicks?: boolean
+	/** Calls an effect to goto a step with the given custom id. */
+	goToStep?: string
+	/** Default 1000 */
+	zIndex?: number
 } & PropsWithChildren
 
 export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 	const vals = useStepperProvider<Ctx>({
 		steps: props.steps,
 		ctx: props.context,
+		running: props.running,
+		setRunning: props.setRunning,
+	})
+
+	const z_vals = useZIndexProvider({
+		zIndex: props.zIndex || 1000,
 	})
 
 	useEffect(() => {
-		if (props.running !== vals.running) {
-			vals.setRunning(props.running)
+		if (props.goToStep) {
+			vals.goto(props.goToStep)
 		}
-	}, [props.running])
-
-	const z_vals = useZIndexProvider({
-		zIndex: 1000,
-	})
+	}, [props.goToStep])
 
 	const customContentComponentCtx_vals =
 		useStepperContentComponentContextProvider()
@@ -68,8 +73,15 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 							{props.children}
 							<StepperTargeter />
 							<Overlay>
-								<Overlay.Color>rgba(100,0,0,0.5)</Overlay.Color>
+								<Overlay.Color>
+									{props.overlayColor || "rgba(100,0,0,0.5)"}
+								</Overlay.Color>
 								<Overlay.Spotlights />
+								{props.blockOverlay ? (
+									<Overlay.ClickBlocker
+										disallowSpotlightClicks={props.disallowSpotlightClicks}
+									/>
+								) : null}
 							</Overlay>
 							<Portal>
 								<StepperPopup>

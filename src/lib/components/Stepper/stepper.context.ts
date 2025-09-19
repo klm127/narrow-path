@@ -17,6 +17,8 @@ import { WarningContext } from "../contexts/warning.context"
 type useStepperProps<Ctx> = {
 	ctx: Ctx
 	steps: TValidStepEntry<Ctx>[]
+	running: boolean
+	setRunning: (to: boolean) => void
 }
 
 export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
@@ -34,8 +36,6 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 			"No steps provided to Stepper; at least 1 step is required."
 		)
 	}
-
-	const [running, setRunning] = useState(false)
 
 	const [waiting, setWaiting] = useState(false)
 
@@ -67,7 +67,7 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 			if (subsequent) {
 				setIndex(subsequent.index)
 			} else {
-				setRunning(false)
+				props.setRunning(false)
 			}
 			return
 		}
@@ -85,51 +85,65 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 		if (activeStep.next) {
 			setIndex(activeStep.next.index)
 		} else {
-			setRunning(false)
+			props.setRunning(false)
 		}
-	}, [activeStep])
+	}, [activeStep, props.setRunning])
 
 	const prev = useCallback(() => {
 		if (activeStep.prev) {
 			setIndex(activeStep.prev.index)
 		} else {
-			setRunning(false)
+			props.setRunning(false)
 		}
-	}, [activeStep])
+	}, [activeStep, props.setRunning])
 
 	const goto = useCallback(
 		(id: string) => {
 			const next_step = prepared.stepsById[id]
 			if (!next_step) {
-				throw new Error(`No step found with id: ${id}`)
+				warn(`No step found with id: ${id}`)
+			} else {
+				setIndex(next_step.index)
 			}
-			setIndex(next_step.index)
 		},
 		[prepared.stepsById]
 	)
 
 	const reset = () => {
 		setIndex(0)
-		setRunning(false)
+		props.setRunning(false)
 	}
 	const restart = () => {
 		reset()
-		setRunning(true)
+		props.setRunning(true)
 	}
 
 	return {
+		/** The active step. */
 		activeStep,
-		running,
+		/** Whether the stepper is currently running. */
+		running: props.running,
+		/** The current step index. */
 		index,
+		/** Move to the next step. */
 		next,
+		/** Move to the previous step. */
 		prev,
+		/** Move to a specific step by its custom_id. */
 		goto,
-		setRunning,
+		/** Start or stop the stepper. */
+		setRunning: props.setRunning,
+		/** Reset the stepper and stop it. */
 		reset,
+		/** Start the stepper from the beginning. */
 		restart,
+		/** Your custom context. */
 		ctx: ctxRef.current,
+		/** Whether the stepper is on the last step. */
 		onLastStep,
+		/** Whether the stepper is waiting for 'onBeforeEnter' */
 		waiting,
+		/** The total number of steps. */
 		numSteps: prepared.steps.length,
 	}
 }

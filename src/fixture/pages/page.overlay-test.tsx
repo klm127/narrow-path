@@ -5,6 +5,8 @@ import Overlay from "@/lib/components/Overlay"
 import { TestList } from "../common/TestList"
 import { TestTable } from "../common/TestTable"
 
+import "./move-anim.css"
+
 export function Page_OverlayTest() {
 	const [target, setTarget] = useState<string>("#test-2")
 
@@ -20,12 +22,19 @@ export function Page_OverlayTest() {
 			<button onClick={() => setTarget("#col-1")}>
 				overlay to first column
 			</button>
+			<div style={{ position: "relative", height: "30px" }}>
+				<div className="sideMoving" id="side-moving">
+					Side Moving!
+				</div>
+			</div>
 			<Target>
 				<Target.Area>
 					<Target.Query>#li1</Target.Query>
 					<Target.Query>#li3</Target.Query>
 				</Target.Area>
 				<Target.Query>.sidebar</Target.Query>
+				<Target.Query>#side-moving </Target.Query>
+				<Target.TimedWatch></Target.TimedWatch>
 				<Target.Area>
 					<Target.Query>#col1</Target.Query>
 					<Target.Query>#col2</Target.Query>
