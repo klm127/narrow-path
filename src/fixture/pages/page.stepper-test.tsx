@@ -8,10 +8,13 @@ import { StepperPopupContentStyledComponentFactory } from "../../lib/components/
 import { StepperNavButtonsStyledComponentFactory } from "../../lib/components/Stepper/CustomComponents/StepperNavButtonsStyledComponentFactory"
 
 import "./move-anim.css"
+import { useStepperControls } from "../../lib/components/Stepper/useStepperControls"
 
-const Stepper = createStepper<{
+type MYCtx = {
 	setCollapsible1: (to: boolean) => void
-}>()
+}
+
+const Stepper = createStepper<MYCtx>()
 
 export function Page_StepperTest() {
 	const [divShowing, setDivShowing] = useState(false)
@@ -31,8 +34,6 @@ export function Page_StepperTest() {
 		}, 1000)
 	}
 
-	const [running, setRunning] = useState(false)
-
 	const [custom_stepstart_id, setCustomStepStart] = useState<
 		string | undefined
 	>(undefined)
@@ -41,8 +42,10 @@ export function Page_StepperTest() {
 		setCustomStepStart(undefined)
 		setTimeout(() => {
 			setCustomStepStart(to)
-		}, 10)
+		}, 0)
 	}
+
+	const [controls, setControls] = useStepperControls<MYCtx>()
 
 	return (
 		<>
@@ -52,8 +55,6 @@ export function Page_StepperTest() {
 					Side Moving!
 				</div>
 			</div>
-			<TestTable />
-			<TestList />
 			<div
 				style={{
 					backgroundColor: "gray",
@@ -81,15 +82,19 @@ export function Page_StepperTest() {
 					Div is showing!
 				</div>
 			) : null}
-			<button onClick={() => setRunning(!running)}>
-				Toggle Running ({running ? "ON" : "OFF"})
+			<button onClick={() => controls.setRunning(!controls.running)}>
+				Toggle Running ({controls.running ? "ON" : "OFF"})
 			</button>
-			<button onClick={() => gotoWrap("step2")}>Go to Step 2</button>
+			<div>{controls.running}</div>
+
 			<div style={{ height: "3000px", border: "1px dotted green" }}>
 				<div style={{ width: "100%", overflowX: "auto" }} id="x-div">
 					<div style={{ width: "300%", position: "relative" }}>
 						Ok
-						<div style={{ position: "absolute", top: 0, right: 0 }} id="last-x">
+						<div
+							style={{ position: "absolute", top: 0, left: "25%" }}
+							id="last-x"
+						>
 							Last
 						</div>
 					</div>
@@ -98,81 +103,63 @@ export function Page_StepperTest() {
 			<Stepper
 				// blockOverlay
 				overlayColor="rgba(0,0,100,0.3)"
-				goToStep={custom_stepstart_id}
+				setControls={setControls}
 				steps={[
 					{
-						type: "step",
-						title: "Welcome to start",
-						content: "This is the start of the stepper demo.",
-						target: {
-							type: "none",
-						},
-						placement: "auto",
+						title: "Start",
+						content: "Welcome to the right path demo.",
 					},
 					{
 						type: "step",
 						title: "Custom Content",
-						content: "Custom Content did not render.",
+						content: "",
+						placement: "left",
 						async onAfterEnter(props) {
-							this.content = Date.now().toString()
-							console.log(this)
+							this.content =
+								"Dynamically create content in onAfterEnter: " +
+								Date.now().toString()
 						},
 					},
 					{
 						type: "step",
-						title: "This step targets an item far to the right",
-						content: "Scroll right to see the target.",
+						title: "Scroll Watch",
+						content: "Scroll in the container and the popup will move.",
 						target: "#last-x",
 						scrollWatch: "#x-div",
-						placement: "auto",
+						placement: "left",
 					},
 					{
 						type: "step",
-						title: "This step targets a moving element",
-						content: "The step should follow the element as it moves.",
+						custom_id: "movers",
+						title: "Follow Movers",
+						content: "Follow elements as they move.",
 						target: "#side-moving",
 						placement: "bottom",
 						intervalWatch: true,
 					},
 					{
 						type: "step",
-						title: "This is a second test step.",
-						custom_id: "step2",
-						content: "Ok",
-						target: "#li1",
-						onAfterEnter: async (props) => {
-							props.ctx.setCollapsible1(false)
-						},
-					},
-					{
-						type: "step",
-						title: "This is a delayed test step",
+						title: "Wait for state change",
 						content: "Waits for content to appear before showing",
 						target: "#div-content",
 						onBeforeEnter: async (props) => {
-							console.log("onBeforeEnter for delayed step", props)
 							props.ctx.setCollapsible1(true)
 							const el = await waitForElementToQuery("#div-content", 10000)
 							if (!el) return false
 							return true
 						},
 					},
-					{
-						title: "This checks a column",
-						content: "Ok",
-						target: "#col1",
-						scrollWatch: "#table-container",
-						placement: "left",
-					},
 				]}
 				context={{
 					setCollapsible1,
 				}}
-				running={running}
-				setRunning={setRunning}
 			>
-				{/* <Stepper.Debug /> */}
-				<Stepper.CustomStyledPopup />
+				<Stepper.CustomStyledPopup
+					container={{
+						backgroundColor: "magenta",
+						color: "white",
+					}}
+				/>
 				<Stepper.CustomStyledNav />
 			</Stepper>
 		</>

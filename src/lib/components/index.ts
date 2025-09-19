@@ -17,6 +17,8 @@ import type { TStepperPopupContentStyledComponentFactoryProps as TStyledPopupPro
 
 import type { TStepperBaseProps as TProps } from "./Stepper/StepperBase"
 
+export { useStepperControls } from "./Stepper/useStepperControls"
+
 export default createStepper
 
 export type {

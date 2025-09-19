@@ -11,6 +11,8 @@ export default defineConfig((config) => {
 		entry: ["./src/lib/index.ts"],
 		format: ["esm"],
 		outDir: "dist",
+		external: ["react", "react-dom"],
+		minify: true,
 		dts: true,
 	}
 })

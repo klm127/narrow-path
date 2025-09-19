@@ -13,12 +13,11 @@ import { TValidStepEntry } from "./step.types"
 import { prepareSteps } from "./prepareSteps"
 import { Step } from "./Step"
 import { WarningContext } from "../contexts/warning.context"
+import { useWhyDidYouUpdate } from "../../util/whyDidYouUpdate"
 
 type useStepperProps<Ctx> = {
 	ctx: Ctx
 	steps: TValidStepEntry<Ctx>[]
-	running: boolean
-	setRunning: (to: boolean) => void
 }
 
 export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
@@ -27,9 +26,9 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 
 	const { warn } = useContext(WarningContext)
 
-	const prepared = useMemo(() => prepareSteps<Ctx>(props.steps), [props.steps])
+	const [running, setRunning] = useState(false)
 
-	const [popup, setPopup] = useState<null>(() => null)
+	const prepared = useMemo(() => prepareSteps<Ctx>(props.steps), [props.steps])
 
 	if (prepared.steps.length === 0) {
 		throw new Error(
@@ -67,7 +66,7 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 			if (subsequent) {
 				setIndex(subsequent.index)
 			} else {
-				props.setRunning(false)
+				setRunning(false)
 			}
 			return
 		}
@@ -85,17 +84,17 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 		if (activeStep.next) {
 			setIndex(activeStep.next.index)
 		} else {
-			props.setRunning(false)
+			setRunning(false)
 		}
-	}, [activeStep, props.setRunning])
+	}, [activeStep, setRunning])
 
 	const prev = useCallback(() => {
 		if (activeStep.prev) {
 			setIndex(activeStep.prev.index)
 		} else {
-			props.setRunning(false)
+			setRunning(false)
 		}
-	}, [activeStep, props.setRunning])
+	}, [activeStep, setRunning])
 
 	const goto = useCallback(
 		(id: string) => {
@@ -109,20 +108,22 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 		[prepared.stepsById]
 	)
 
-	const reset = () => {
+	const reset = useCallback(() => {
 		setIndex(0)
-		props.setRunning(false)
-	}
-	const restart = () => {
-		reset()
-		props.setRunning(true)
-	}
+		setRunning(false)
+	}, [setRunning, setIndex])
 
+	const restart = useCallback(() => {
+		reset()
+		setRunning(true)
+	}, [reset, setRunning])
+
+	// return contextValue
 	return {
 		/** The active step. */
 		activeStep,
 		/** Whether the stepper is currently running. */
-		running: props.running,
+		running: running,
 		/** The current step index. */
 		index,
 		/** Move to the next step. */
@@ -132,7 +133,7 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 		/** Move to a specific step by its custom_id. */
 		goto,
 		/** Start or stop the stepper. */
-		setRunning: props.setRunning,
+		setRunning: setRunning,
 		/** Reset the stepper and stop it. */
 		reset,
 		/** Start the stepper from the beginning. */

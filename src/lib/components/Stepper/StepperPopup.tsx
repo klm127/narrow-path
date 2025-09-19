@@ -95,7 +95,7 @@ function Placement_Screen(props: { placement: Placement } & PropsWithChildren) {
 				styleProps.left = 0
 				styleProps.height = "100%"
 				styleProps.display = "flex"
-				styleProps.flexDirection = "column"
+				styleProps.flexDirection = "row"
 				styleProps.alignItems = "center"
 				break
 			case "left-end":
@@ -103,7 +103,7 @@ function Placement_Screen(props: { placement: Placement } & PropsWithChildren) {
 				styleProps.left = 0
 				styleProps.height = "100%"
 				styleProps.display = "flex"
-				styleProps.flexDirection = "column"
+				styleProps.flexDirection = "row"
 				styleProps.alignItems = "flex-end"
 				break
 			case "left-start":
@@ -111,7 +111,7 @@ function Placement_Screen(props: { placement: Placement } & PropsWithChildren) {
 				styleProps.left = 0
 				styleProps.height = "100%"
 				styleProps.display = "flex"
-				styleProps.flexDirection = "column"
+				styleProps.flexDirection = "row"
 				styleProps.alignItems = "flex-start"
 				break
 			case "right":
@@ -119,7 +119,7 @@ function Placement_Screen(props: { placement: Placement } & PropsWithChildren) {
 				styleProps.right = 0
 				styleProps.height = "100%"
 				styleProps.display = "flex"
-				styleProps.flexDirection = "column"
+				styleProps.flexDirection = "row"
 				styleProps.alignItems = "center"
 				break
 			case "right-end":
@@ -127,7 +127,7 @@ function Placement_Screen(props: { placement: Placement } & PropsWithChildren) {
 				styleProps.right = 0
 				styleProps.height = "100%"
 				styleProps.display = "flex"
-				styleProps.flexDirection = "column"
+				styleProps.flexDirection = "row"
 				styleProps.alignItems = "flex-end"
 				break
 			case "right-start":
@@ -135,7 +135,7 @@ function Placement_Screen(props: { placement: Placement } & PropsWithChildren) {
 				styleProps.right = 0
 				styleProps.height = "100%"
 				styleProps.display = "flex"
-				styleProps.flexDirection = "column"
+				styleProps.flexDirection = "row"
 				styleProps.alignItems = "flex-start"
 				break
 			case "auto-end": // all autos default to center

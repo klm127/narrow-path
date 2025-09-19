@@ -1,4 +1,4 @@
-import { PropsWithChildren, useEffect } from "react"
+import { PropsWithChildren, useEffect, useMemo } from "react"
 import { TValidStepEntry } from "./step.types"
 import { StepperContext, useStepperProvider } from "./stepper.context"
 import Target from "../Target"
@@ -17,6 +17,7 @@ import {
 } from "./CustomComponents/stepper.component.context"
 import { StepperPopupContent } from "./CustomComponents/StepperPopupContent"
 import { StepperNavContent } from "./CustomComponents/StepperNavButtonsContent"
+import { useStepperControls } from "./useStepperControls"
 
 /**
  * Base props for the stepper component.
@@ -25,28 +26,22 @@ export type TStepperBaseProps<Ctx> = {
 	context: Ctx
 	/** Array of steps and group states. */
 	steps: TValidStepEntry<Ctx>[]
-	/** Your controlled running state. */
-	running: boolean
-	/** Your controlled running state setter. */
-	setRunning: (to: boolean) => void
 	/** Color string for overlay. */
 	overlayColor?: string
 	/** Whether to block clicks on the overlay area. Default false. */
 	blockOverlay?: boolean
 	/** Prevents user from clicking the spotlighted area. Default false. */
 	disallowSpotlightClicks?: boolean
-	/** Calls an effect to goto a step with the given custom id. */
-	goToStep?: string
 	/** Default 1000 */
 	zIndex?: number
+	/** Access all stepper controls */
+	setControls?: ReturnType<typeof useStepperControls<Ctx>>[1]
 } & PropsWithChildren
 
 export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 	const vals = useStepperProvider<Ctx>({
 		steps: props.steps,
 		ctx: props.context,
-		running: props.running,
-		setRunning: props.setRunning,
 	})
 
 	const z_vals = useZIndexProvider({
@@ -54,10 +49,8 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 	})
 
 	useEffect(() => {
-		if (props.goToStep) {
-			vals.goto(props.goToStep)
-		}
-	}, [props.goToStep])
+		if (props.setControls) props.setControls(vals)
+	}, [props.setControls, vals.activeStep, vals.running, vals.index])
 
 	const customContentComponentCtx_vals =
 		useStepperContentComponentContextProvider()
