@@ -1,32 +1,29 @@
 import { useContext } from "react"
-import { StepperContext } from "./stepper.context"
+import { StepperContext } from "../stepper.context"
 import { StepperContentComponentContext } from "./stepper.component.context"
-import { ScreenTargetsContext } from "../Target/screenTarget.context"
+import { ScreenTargetsContext } from "../../Target/screenTarget.context"
 
-export function StepperPopupContent() {
+export function StepperNavContent() {
 	const stpper_ctx = useContext(StepperContext)
 	if (!stpper_ctx) {
 		throw new Error(
-			"StepperPopupContent must be used within a StepperContext provider"
+			"StepperNavContent must be used within a StepperContext provider"
 		)
 	}
 	const component_ctx = useContext(StepperContentComponentContext)
 	if (!component_ctx) {
 		throw new Error(
-			"StepperPopupContent must be used within a StepperContentComponentContext provider"
+			"StepperNavContent must be used within a StepperContentComponentContext provider"
 		)
 	}
-
 	const targ_ctx = useContext(ScreenTargetsContext)
-
 	if (!targ_ctx) {
 		throw new Error(
-			"StepperPopupContent must be used within a ScreenTargetsContext provider"
+			"StepperNavContent must be used within a ScreenTargetsContext provider"
 		)
 	}
-
 	return (
-		<component_ctx.Component
+		<component_ctx.NavButtonsComponent
 			customCtx={stpper_ctx.ctx}
 			stepper={stpper_ctx}
 			data={stpper_ctx.activeStep?.data}

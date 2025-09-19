@@ -1,8 +1,9 @@
-import { TTargetBox } from "../Target"
-import { TStepperContentComponentProps, TStepRaw } from "./step.types"
-import { TStepperContext } from "./stepper.context"
+import { TTargetBox } from "../../Target"
+import { TStepRaw } from "../step.types"
+import { TStepperContext } from "../stepper.context"
+import { TStepperContentComponentProps } from "./stepper.custom-components.types"
 
-export function StepperContentDefault<Ctx>(
+export function StepperPopupContentDefault<Ctx>(
 	props: TStepperContentComponentProps<Ctx>
 ) {
 	return (

@@ -14,8 +14,9 @@ import {
 import {
 	StepperContentComponentContext,
 	useStepperContentComponentContextProvider,
-} from "./stepper.component.context"
-import { StepperPopupContent } from "./StepperPopupContent"
+} from "./CustomComponents/stepper.component.context"
+import { StepperPopupContent } from "./CustomComponents/StepperPopupContent"
+import { StepperNavContent } from "./CustomComponents/StepperNavButtonsContent"
 
 /*
 
@@ -74,9 +75,11 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 								<StepperPopup>
 									<StepperPopupContent />
 								</StepperPopup>
+								<StepperNavContent />
 							</Portal>
 						</Target>
 					) : null}
+					{props.children}
 				</StepperContext.Provider>
 			</StepperContentComponentContext.Provider>
 		</ZIndexContext.Provider>

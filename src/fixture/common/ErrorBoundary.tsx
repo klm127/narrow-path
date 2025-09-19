@@ -4,15 +4,15 @@ export class ErrorBoundary extends React.Component<
 	PropsWithChildren,
 	{ hasError: boolean }
 > {
-	constructor(props) {
+	constructor(props: any) {
 		super(props)
 		this.state = { hasError: false }
 	}
 
-	static getDerivedStateFromError(error) {
+	static getDerivedStateFromError(error: any) {
 		return { hasError: true }
 	}
-	componentDidCatch(error, errorInfo) {
+	componentDidCatch(error: any, errorInfo: any) {
 		console.error(error, errorInfo)
 	}
 	render() {

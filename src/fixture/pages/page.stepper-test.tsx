@@ -4,6 +4,8 @@ import { TestList } from "../common/TestList"
 import { TestTable } from "../common/TestTable"
 import { TValidStepEntry } from "../../lib/components/Stepper/step.types"
 import { waitForElementToQuery } from "../../lib/util/waitForElement"
+import { StepperPopupContentStyledComponentFactory } from "../../lib/components/Stepper/CustomComponents/StepperPopupContentStyledComponentFactory"
+import { StepperNavButtonsStyledComponentFactory } from "../../lib/components/Stepper/CustomComponents/StepperNavButtonsStyledComponentFactory"
 
 const Stepper = createStepper<{
 	setCollapsible1: (to: boolean) => void
@@ -124,6 +126,24 @@ export function Page_StepperTest() {
 				running={running}
 			>
 				<Stepper.Debug />
+				<Stepper.CustomStyledPopup
+					container={{
+						backgroundColor: "yellow",
+						fontFamily: "monospace",
+					}}
+					title={{
+						color: "red",
+					}}
+					nextButton={{
+						padding: "4px",
+					}}
+					prevButton={(props) => (
+						<div onClick={props.stepper.prev} style={{ cursor: "pointer" }}>
+							Previous
+						</div>
+					)}
+				/>
+				<Stepper.CustomStyledNav />
 			</Stepper>
 		</>
 	)

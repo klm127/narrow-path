@@ -1,6 +1,7 @@
 import { Placement } from "@popperjs/core"
 import { TTargetBox } from "../Target"
 import { JSX, PropsWithChildren } from "react"
+import type { TStepperContext } from "./stepper.context"
 
 export type TCBProps<CustomCtx> = {
 	ctx: CustomCtx
@@ -61,18 +62,4 @@ export type TPopupComponent = (
 		placement: Placement
 		target: TTargetBox | null
 	} & PropsWithChildren
-) => JSX.Element
-
-export type TStepperContentComponentProps<Ctx> = {
-	customCtx: Ctx
-	data: Omit<
-		TStepRaw<Ctx>,
-		"onBeforeEnter" | "onAfterEnter" | "onBeforeExit" | "onAfterExit"
-	>
-	target: TTargetBox | undefined | null
-	stepper: TStepperContext<Ctx>
-}
-
-export type TStepperContentComponent<Ctx> = (
-	props: TStepperContentComponentProps<Ctx>
 ) => JSX.Element
