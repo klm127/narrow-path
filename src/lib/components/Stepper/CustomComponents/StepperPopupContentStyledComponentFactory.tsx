@@ -83,7 +83,10 @@ export function StepperPopupContentStyledComponentFactory<TCtx>(
 							) : null}
 							<ButtonContainer {...props}>
 								<CloseButton
-									onClick={() => props.stepper.setRunning(false)}
+									onClick={() => {
+										console.log("close clicked")
+										props.stepper.setRunning(false)
+									}}
 									{...props}
 								>
 									Close

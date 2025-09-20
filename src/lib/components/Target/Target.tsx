@@ -33,7 +33,8 @@ const Target = Object.assign(TargetDefault, {
 	/** Add listeners to an element for scroll events to trigger additional target updates. (Such as a table scrolling independently of the page.) */
 	ScrollWatch: ScrollWatch,
 
-	Area: TargetArea,
+	/** First target is top left, second is bottom right */
+	CorneredArea: TargetCorneredArea,
 
 	/** More performance-intensive, but useful for tracking animations. Updates every N milliseconds. */
 	TimedWatch: TimedWatch,
@@ -134,7 +135,7 @@ function TargetFromRef(props: TargetFromRefProps) {
 	return null
 }
 
-function TargetArea(props: PropsWithChildren) {
+function TargetCorneredArea(props: PropsWithChildren) {
 	const parentCtx = useContext(ScreenTargetsContext)
 	const subCtx = useScreenTargetsProvider()
 	const { warn } = useContext(WarningContext)
@@ -159,44 +160,56 @@ function TargetArea(props: PropsWithChildren) {
 	const [isZoneReady, setIsZoneReady] = useState(false)
 
 	useEffect(() => {
-		if (subCtx.targets.length < 2) {
+		if (subCtx.boxes.length < 2) {
 			warn("Target.Area is intended to be used with multiple targets.")
 			return
 		}
+
+		const topLeft = subCtx.boxes[0]
+		const bottomRight = subCtx.boxes[1]
+
 		const minMax = {
-			minX: Infinity,
-			minY: Infinity,
-			maxX: -Infinity,
-			maxY: -Infinity,
+			minX: topLeft.x,
+			minY: topLeft.y,
+			maxX: bottomRight.x + bottomRight.width,
+			maxY: bottomRight.y + bottomRight.height,
 		}
-		for (let i = 0; i < subCtx.boxes.length; i++) {
-			const b = subCtx.boxes[i]
-			if (b.x < minMax.minX) minMax.minX = b.x
-			if (b.y < minMax.minY) minMax.minY = b.y
-			if (b.x + b.width > minMax.maxX) minMax.maxX = b.x + b.width
-			if (b.y + b.height > minMax.maxY) minMax.maxY = b.y + b.height
-		}
+
 		setZone(minMax)
 		setIsZoneReady(true)
-	}, [subCtx.targets, subCtx.boxes, warn, setIsZoneReady])
+	}, [subCtx.boxes, warn, setIsZoneReady])
 
+	const zoneRef = useRef(zone)
 	useEffect(() => {
 		if (!isZoneReady) return
 		if (areaRef.current) {
-			parentCtx.update()
-			requestAnimationFrame(() => {
-				parentCtx.update()
-			})
+			if (
+				!zoneRef.current ||
+				zoneRef.current.minX !== zone.minX ||
+				zoneRef.current.minY !== zone.minY ||
+				zoneRef.current.maxX !== zone.maxX ||
+				zoneRef.current.maxY !== zone.maxY
+			) {
+				requestAnimationFrame(() => {
+					parentCtx.update()
+				})
+			}
+			zoneRef.current = zone
 		}
 	}, [zone, parentCtx.update, isZoneReady])
 
 	useEffect(() => {
 		if (!areaRef.current) return
 		const current = areaRef.current
-		const getEl = () => areaRef.current as HTMLElement
+		const getEl = () => current as HTMLElement
 		parentCtx.addTarget(getEl)
 		return () => parentCtx.removeTarget(getEl)
 	}, [parentCtx.addTarget, parentCtx.removeTarget, isZoneReady])
+
+	const positionRef = useRef(zone)
+	useEffect(() => {
+		positionRef.current = zone
+	}, [zone])
 
 	return (
 		<>

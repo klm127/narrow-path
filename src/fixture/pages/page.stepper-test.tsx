@@ -55,6 +55,21 @@ export function Page_StepperTest() {
 					Side Moving!
 				</div>
 			</div>
+			<div>
+				<span id="area1">Area 1</span>
+				<div id="area2">Area2</div>
+				<div>Area 3</div>
+				<div
+					style={{
+						marginLeft: "20px",
+						width: "100px",
+						backgroundColor: "pink",
+					}}
+					id="area4"
+				>
+					area 4
+				</div>
+			</div>
 			<div
 				style={{
 					backgroundColor: "gray",
@@ -104,52 +119,7 @@ export function Page_StepperTest() {
 				// blockOverlay
 				overlayColor="rgba(0,0,100,0.3)"
 				setControls={setControls}
-				steps={[
-					{
-						title: "Start",
-						content: "Welcome to the right path demo.",
-					},
-					{
-						type: "step",
-						title: "Custom Content",
-						content: "",
-						placement: "left",
-						async onAfterEnter(props) {
-							this.content =
-								"Dynamically create content in onAfterEnter: " +
-								Date.now().toString()
-						},
-					},
-					{
-						type: "step",
-						title: "Scroll Watch",
-						content: "Scroll in the container and the popup will move.",
-						target: "#last-x",
-						scrollWatch: "#x-div",
-						placement: "left",
-					},
-					{
-						type: "step",
-						custom_id: "movers",
-						title: "Follow Movers",
-						content: "Follow elements as they move.",
-						target: "#side-moving",
-						placement: "bottom",
-						intervalWatch: true,
-					},
-					{
-						type: "step",
-						title: "Wait for state change",
-						content: "Waits for content to appear before showing",
-						target: "#div-content",
-						onBeforeEnter: async (props) => {
-							props.ctx.setCollapsible1(true)
-							const el = await waitForElementToQuery("#div-content", 10000)
-							if (!el) return false
-							return true
-						},
-					},
-				]}
+				steps={Steps}
 				context={{
 					setCollapsible1,
 				}}
@@ -165,3 +135,59 @@ export function Page_StepperTest() {
 		</>
 	)
 }
+
+const Steps = [
+	{
+		title: "Start",
+		content: "Welcome to the right path demo.",
+	},
+	{
+		title: "Area",
+		content: "This step will target an area",
+		placement: "bottom",
+		target: {
+			type: "area",
+			topLeft: "#area2",
+			bottomRight: "#area4",
+		},
+	},
+	{
+		type: "step",
+		title: "Custom Content",
+		content: "",
+		placement: "left",
+		async onAfterEnter(props) {
+			this.content =
+				"Dynamically create content in onAfterEnter: " + Date.now().toString()
+		},
+	},
+	{
+		type: "step",
+		title: "Scroll Watch",
+		content: "Scroll in the container and the popup will move.",
+		target: "#last-x",
+		scrollWatch: "#x-div",
+		placement: "left",
+	},
+	{
+		type: "step",
+		custom_id: "movers",
+		title: "Follow Movers",
+		content: "Follow elements as they move.",
+		target: "#side-moving",
+		placement: "bottom",
+		intervalWatch: true,
+	},
+	{
+		type: "step",
+		title: "Wait for state change",
+		content: "Waits for content to appear before showing",
+		target: "#div-content",
+		onBeforeEnter: async (props) => {
+			props.ctx.setCollapsible1(true)
+			const el = await waitForElementToQuery("#div-content", 10000)
+			if (!el) return false
+			return true
+		},
+	},
+] as TValidStepEntry<MYCtx>[]

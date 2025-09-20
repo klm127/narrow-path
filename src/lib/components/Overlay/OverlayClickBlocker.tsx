@@ -66,7 +66,7 @@ export function OverlayClickBlocker(props: TOverlayClickBlockerProps) {
 					width: "100vw",
 					height: "100vh",
 					pointerEvents: "auto",
-					zIndex: z.zIndex - 1,
+					zIndex: z - 2,
 					background: "transparent",
 					userSelect: "none",
 				}}
@@ -85,7 +85,7 @@ export function OverlayClickBlocker(props: TOverlayClickBlockerProps) {
 								height: r.height,
 								background: "transparent",
 								pointerEvents: "auto",
-								zIndex: z.zIndex - 1,
+								zIndex: z - 2,
 								userSelect: "none",
 							}}
 						></div>

@@ -4,6 +4,7 @@ import { ScreenTargetsContext } from "../Target/screenTarget.context"
 import Popper from "../Popper"
 import { Placement } from "@popperjs/core"
 import { useZIndex } from "../contexts/z-index.contex"
+import { useLogContextChanges } from "../../util/useLogContextChanges"
 
 export function StepperPopup(props: PropsWithChildren) {
 	const step_ctx = useContext(StepperContext)
@@ -42,10 +43,13 @@ function Placement_Popper(props: { placement: Placement } & PropsWithChildren) {
 }
 
 function Placement_Screen(props: { placement: Placement } & PropsWithChildren) {
+	const zindex_ctx = useZIndex()
+
 	const style = useMemo(() => {
 		const styleProps: React.CSSProperties = {
 			pointerEvents: "none",
 			position: "fixed",
+			zIndex: zindex_ctx,
 		}
 		switch (props.placement) {
 			case "top":
@@ -151,7 +155,7 @@ function Placement_Screen(props: { placement: Placement } & PropsWithChildren) {
 				break
 		}
 		return styleProps
-	}, [props.placement])
+	}, [props.placement, zindex_ctx])
 
 	return <div style={style}>{props.children}</div>
 }

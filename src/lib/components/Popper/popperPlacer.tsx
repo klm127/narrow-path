@@ -2,6 +2,7 @@ import {
 	VirtualElement,
 	createPopper,
 	Instance as PopperInstance,
+	popper,
 } from "@popperjs/core"
 import {
 	useRef,
@@ -12,6 +13,7 @@ import {
 } from "react"
 import { PopperContext } from "./popper.context"
 import { useZIndex } from "../contexts/z-index.contex"
+import { TTargetBox } from "../Target"
 
 /**
  * wraps @popperjs/core to position children relative to a target box.
@@ -27,56 +29,58 @@ export function PopperPlacer(props: PropsWithChildren) {
 		throw new Error("PopperPlacer must be used within a PopperContext.Provider")
 	}
 
-	const [popper, setPopper] = useState<PopperInstance | null>(null)
+	const last_target = useRef(ctx.target)
+	const popperRef = useRef<PopperInstance | null>(null)
 
 	useEffect(() => {
-		if (popper) {
-			popper.destroy()
-		}
-		if (ctx.target && popupRef.current) {
-			const targ = ctx.target
-			const virtual_targ: VirtualElement = {
-				getBoundingClientRect: () => {
-					return {
-						width: targ.width,
-						height: targ.height,
-						top: targ.y,
-						bottom: targ.y + targ.height,
-						left: targ.x,
-						right: targ.x + targ.width,
-						x: targ.x,
-						y: targ.y,
-						toJSON: () => {
-							return {}
-						},
-					}
-				},
+		if (!ctx.target || !popupRef.current) {
+			if (popperRef.current) {
+				popperRef.current.destroy()
 			}
-			setPopper(() => {
-				const popper = createPopper(virtual_targ, popupRef.current!)
-				popper.update()
-				return popper
-			})
+			return
 		}
-		return () => {
-			if (popper) {
-				popper.destroy()
-			}
+		if (compareTargs(last_target.current, ctx.target) && popperRef.current) {
+			return
 		}
-	}, [ctx.target, setPopper])
 
-	useEffect(() => {
-		if (popper) {
-			popper.setOptions((options) => {
+		const targ = ctx.target
+
+		const virtual_targ: VirtualElement = {
+			getBoundingClientRect: () => {
 				return {
-					...options,
-					placement: ctx.placement,
-					modifiers: [{ name: "eventListeners", enabled: false }],
+					width: targ.width,
+					height: targ.height,
+					top: targ.y,
+					bottom: targ.y + targ.height,
+					left: targ.x,
+					right: targ.x + targ.width,
+					x: targ.x,
+					y: targ.y,
+					toJSON: () => {
+						return {}
+					},
 				}
-			})
-			popper.update()
+			},
 		}
-	}, [popper, ctx.placement])
+
+		if (popperRef.current) {
+			popperRef.current.destroy()
+		}
+		popperRef.current = createPopper(virtual_targ, popupRef.current, {
+			placement: ctx.placement,
+			modifiers: [{ name: "eventListeners", enabled: false }],
+		})
+		last_target.current = ctx.target
+	}, [ctx.target])
 
 	return ctx.target ? <div ref={popupRef}>{props.children}</div> : null
+}
+
+function compareTargs(t?: TTargetBox, u?: TTargetBox) {
+	if (!t || !u) return false
+	if (t.x !== u.x) return false
+	if (t.y !== u.y) return false
+	if (t.width !== u.width) return false
+	if (t.height !== u.height) return false
+	return true
 }

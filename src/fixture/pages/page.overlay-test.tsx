@@ -28,18 +28,18 @@ export function Page_OverlayTest() {
 				</div>
 			</div>
 			<Target>
-				<Target.Area>
+				<Target.CorneredArea>
 					<Target.Query>#li1</Target.Query>
 					<Target.Query>#li3</Target.Query>
-				</Target.Area>
+				</Target.CorneredArea>
 				<Target.Query>.sidebar</Target.Query>
 				<Target.Query>#side-moving </Target.Query>
 				<Target.TimedWatch></Target.TimedWatch>
-				<Target.Area>
+				<Target.CorneredArea>
 					<Target.Query>#col1</Target.Query>
 					<Target.Query>#col2</Target.Query>
 					<Target.ScrollWatch>#table-container</Target.ScrollWatch>
-				</Target.Area>
+				</Target.CorneredArea>
 				<Overlay>
 					<Overlay.Color>rgba(0,0,100, 0.5)</Overlay.Color>
 					<Overlay.Spotlights />

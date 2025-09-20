@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useMemo, useState } from "react"
 import { WarningContext } from "./warning.context"
 
 type TProps = {
@@ -7,10 +7,7 @@ type TProps = {
 }
 export function useZIndexProvider(props: TProps) {
 	const [zIndex, setZIndex] = useState(props.zIndex ? props.zIndex : 1000)
-	return {
-		zIndex,
-		setZIndex,
-	}
+	return zIndex
 }
 
 export const ZIndexContext = createContext<
@@ -24,14 +21,7 @@ export function useZIndex() {
 		warn(
 			"ZIndexContext not found; please ensure your component is wrapped in a <ZIndexContext.Provider>. Returning default zIndex of 1000."
 		)
-		return {
-			zIndex: 1000,
-			setZIndex: (n: number) => {
-				warn(
-					"ZIndexContext not found; cannot set zIndex. Please ensure your component is wrapped in a <ZIndexContext.Provider>."
-				)
-			},
-		}
+		return 1000
 	} else {
 		return ctx
 	}

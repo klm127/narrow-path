@@ -13,7 +13,6 @@ import { TValidStepEntry } from "./step.types"
 import { prepareSteps } from "./prepareSteps"
 import { Step } from "./Step"
 import { WarningContext } from "../contexts/warning.context"
-import { useWhyDidYouUpdate } from "../../util/whyDidYouUpdate"
 
 type useStepperProps<Ctx> = {
 	ctx: Ctx
@@ -28,7 +27,9 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 
 	const [running, setRunning] = useState(false)
 
-	const prepared = useMemo(() => prepareSteps<Ctx>(props.steps), [props.steps])
+	const prepared = useMemo(() => {
+		return prepareSteps<Ctx>(props.steps)
+	}, [props.steps])
 
 	if (prepared.steps.length === 0) {
 		throw new Error(

@@ -33,7 +33,7 @@ export function OverlayBase(props: PropsWithChildren) {
 					width: "100vw",
 					height: "100vh",
 					pointerEvents: "none",
-					zIndex: z.zIndex,
+					zIndex: z - 1,
 				}}
 				ref={canvasRef}
 			></canvas>

@@ -3,6 +3,8 @@ import { TValidStepEntry } from "./step.types"
 import { StepGroupState } from "./StepGroupState"
 
 export function prepareSteps<Ctx>(raw_steps: TValidStepEntry<Ctx>[]) {
+	console.log("prepare steps ran")
+
 	const stepGroups: StepGroupState<Ctx>[] = []
 	let lastGroupState = new StepGroupState<Ctx>({ type: "group-state" })
 

@@ -1,4 +1,6 @@
 /**
+ * Just a utility function.
+ *
  * Waits for an element matching the given selector to appear in the DOM within the specified timeout.
  *
  * Useful for 'onBeforeEnter' lifecycles to wait for DOM animations and updates.

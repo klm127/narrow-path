@@ -102,10 +102,10 @@ export class Step<Ctx> {
 			} else {
 				if (this._raw.target.type === "area") {
 					return (
-						<Target.Area>
+						<Target.CorneredArea>
 							<Target.Query>{this._raw.target.topLeft}</Target.Query>
 							<Target.Query>{this._raw.target.bottomRight}</Target.Query>
-						</Target.Area>
+						</Target.CorneredArea>
 					)
 				}
 			}

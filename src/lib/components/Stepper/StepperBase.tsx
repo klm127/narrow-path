@@ -1,4 +1,4 @@
-import { PropsWithChildren, useEffect, useMemo } from "react"
+import { PropsWithChildren, useEffect, useMemo, useRef } from "react"
 import { TValidStepEntry } from "./step.types"
 import { StepperContext, useStepperProvider } from "./stepper.context"
 import Target from "../Target"
@@ -18,6 +18,7 @@ import {
 import { StepperPopupContent } from "./CustomComponents/StepperPopupContent"
 import { StepperNavContent } from "./CustomComponents/StepperNavButtonsContent"
 import { useStepperControls } from "./useStepperControls"
+import { useLogContextChanges } from "../../util/useLogContextChanges"
 
 /**
  * Base props for the stepper component.
@@ -48,9 +49,21 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 		zIndex: props.zIndex || 1000,
 	})
 
+	const setControlsRef = useRef(props.setControls)
+	setControlsRef.current = props.setControls
+
 	useEffect(() => {
-		if (props.setControls) props.setControls(vals)
-	}, [props.setControls, vals.activeStep, vals.running, vals.index])
+		if (props.setControls) {
+			props.setControls(vals)
+		}
+	}, [
+		vals.activeStep,
+		vals.running,
+		vals.index,
+		props.setControls,
+		vals.numSteps,
+		vals.waiting,
+	])
 
 	const customContentComponentCtx_vals =
 		useStepperContentComponentContextProvider()
@@ -76,7 +89,7 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 									/>
 								) : null}
 							</Overlay>
-							<Portal>
+							<Portal zIndex={z_vals}>
 								<StepperPopup>
 									<StepperPopupContent />
 								</StepperPopup>
