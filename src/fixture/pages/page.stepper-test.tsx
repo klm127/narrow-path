@@ -102,7 +102,7 @@ export function Page_StepperTest() {
 			</button>
 			<div>{controls.running}</div>
 
-			<div style={{ height: "3000px", border: "1px dotted green" }}>
+			<div style={{ height: "400px", border: "1px dotted green" }}>
 				<div style={{ width: "100%", overflowX: "auto" }} id="x-div">
 					<div style={{ width: "300%", position: "relative" }}>
 						Ok
@@ -115,6 +115,22 @@ export function Page_StepperTest() {
 					</div>
 				</div>
 			</div>
+			<div style={{ position: "relative", height: "300px" }}>
+				<div
+					style={{
+						position: "absolute",
+						left: "30%",
+						top: "50%",
+						border: "1px solid gray",
+						width: "400px",
+						height: "300px",
+					}}
+					id="target-me"
+				>
+					Target Me!
+				</div>
+			</div>
+			<button onClick={() => controls.goto("movers")}>Goto mover</button>
 			<Stepper
 				// blockOverlay
 				overlayColor="rgba(0,0,100,0.3)"
@@ -123,13 +139,26 @@ export function Page_StepperTest() {
 				context={{
 					setCollapsible1,
 				}}
+				arrowPad={{
+					w: 20,
+					h: 20,
+				}}
+				popupOffset={[0, 40]}
 			>
 				<Stepper.CustomStyledPopup
 					container={{
 						backgroundColor: "magenta",
 						color: "white",
+						border: "1px solid black",
 					}}
 				/>
+				<Stepper.CustomStyledArrow
+					backgroundColor="black"
+					border={"1px solid black"}
+					boxSizing="border-box"
+					width={20}
+					height={20}
+				></Stepper.CustomStyledArrow>
 				<Stepper.CustomStyledNav />
 			</Stepper>
 		</>
@@ -140,6 +169,56 @@ const Steps = [
 	{
 		title: "Start",
 		content: "Welcome to the right path demo.",
+	},
+	{
+		title: "Placement Top",
+		content: "Top End placement",
+		target: "#target-me",
+		placement: "top-end",
+	},
+	{
+		title: "Placement Top",
+		content: "Top start placement",
+		target: "#target-me",
+		placement: "top-start",
+	},
+	{
+		title: "Placement Bottom",
+		content: "Bottom placement",
+		target: "#target-me",
+		placement: "bottom",
+	},
+	{
+		title: "Placement left",
+		content: "left placement",
+		target: "#target-me",
+		placement: "left",
+	},
+	{
+		title: "Left Start",
+		target: "#target-me",
+		placement: "left-start",
+	},
+	{
+		title: "Left End",
+		target: "#target-me",
+		placement: "left-end",
+	},
+	{
+		title: "Placement right",
+		content: "right placement",
+		target: "#target-me",
+		placement: "right",
+	},
+	{
+		title: "Right start",
+		target: "#target-me",
+		placement: "right-start",
+	},
+	{
+		title: "Right end",
+		target: "#target-me",
+		placement: "right-end",
 	},
 	{
 		title: "Area",

@@ -41,7 +41,21 @@ export function useScreenTargetsProvider() {
 	>([])
 
 	const [updateTrigger, setUpdate] = useState(false)
-	const update = () => setUpdate((v) => !v)
+	const [lastUpdateType, setLastUpdateType] = useState<
+		"timed" | "scroll" | "resize" | undefined
+	>()
+
+	const update = useCallback(
+		(type?: "scroll" | "timed" | "resize") => {
+			setLastUpdateType(type)
+			setUpdate((v) => !v)
+		},
+		[setLastUpdateType, setUpdate]
+	)
+
+	const clearUpdateType = useCallback(() => {
+		setLastUpdateType(undefined)
+	}, [setLastUpdateType])
 
 	/** Create bounding boxes whenever the targets change or update is triggered. */
 	useEffect(() => {
@@ -66,15 +80,19 @@ export function useScreenTargetsProvider() {
 				clearTimeout(resizeDebounceTimerRef.current)
 			}
 			resizeDebounceTimerRef.current = setTimeout(() => {
-				update()
+				update("resize")
 			}, 100)
 		}
 
-		window.addEventListener("scroll", update)
+		const scroll = () => {
+			update("scroll")
+		}
+
+		window.addEventListener("scroll", scroll)
 		window.addEventListener("resize", resize)
 
 		return () => {
-			window.removeEventListener("scroll", update)
+			window.removeEventListener("scroll", scroll)
 			window.removeEventListener("resize", resize)
 		}
 	})
@@ -91,6 +109,8 @@ export function useScreenTargetsProvider() {
 		/** trigger a bounding box update for all targets */
 		update,
 		updateTrigger,
+		lastUpdateType,
+		clearUpdateType,
 	}
 }
 

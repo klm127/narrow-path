@@ -19,6 +19,7 @@ import { StepperPopupContent } from "./CustomComponents/StepperPopupContent"
 import { StepperNavContent } from "./CustomComponents/StepperNavButtonsContent"
 import { useStepperControls } from "./useStepperControls"
 import { useLogContextChanges } from "../../util/useLogContextChanges"
+import { StepperArrowContent } from "./CustomComponents/StepperArrowContent"
 
 /**
  * Base props for the stepper component.
@@ -37,6 +38,15 @@ export type TStepperBaseProps<Ctx> = {
 	zIndex?: number
 	/** Access all stepper controls */
 	setControls?: ReturnType<typeof useStepperControls<Ctx>>[1]
+
+	/** Set Popper offset. Defaults to [0, 10] */
+	popupOffset?: [number, number]
+
+	/** Move arrow positioner slightly so that when it's on the edge, it pads in */
+	arrowPad?: {
+		h: number
+		w: number
+	}
 } & PropsWithChildren
 
 export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
@@ -63,10 +73,12 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 		props.setControls,
 		vals.numSteps,
 		vals.waiting,
+		vals.next,
+		vals.prev,
 	])
 
 	const customContentComponentCtx_vals =
-		useStepperContentComponentContextProvider()
+		useStepperContentComponentContextProvider(props.arrowPad, props.popupOffset)
 
 	return (
 		<ZIndexContext.Provider value={z_vals}>
@@ -90,6 +102,7 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 								) : null}
 							</Overlay>
 							<Portal zIndex={z_vals}>
+								<StepperArrowContent />
 								<StepperPopup>
 									<StepperPopupContent />
 								</StepperPopup>

@@ -10,6 +10,8 @@ import {
 	useEffect,
 	useContext,
 	PropsWithChildren,
+	Ref,
+	RefObject,
 } from "react"
 import { PopperContext } from "./popper.context"
 import { useZIndex } from "../contexts/z-index.contex"
@@ -20,9 +22,11 @@ import { TTargetBox } from "../Target"
  *
  * If no target is set, returns null.
  */
-export function PopperPlacer(props: PropsWithChildren) {
-	const popupRef = useRef<HTMLDivElement>(null)
-
+export function PopperPlacer(
+	props: {
+		ref: RefObject<HTMLDivElement | null>
+	} & PropsWithChildren
+) {
 	const ctx = useContext(PopperContext)
 
 	if (!ctx) {
@@ -31,15 +35,20 @@ export function PopperPlacer(props: PropsWithChildren) {
 
 	const last_target = useRef(ctx.target)
 	const popperRef = useRef<PopperInstance | null>(null)
+	const placementRef = useRef(ctx.placement)
 
 	useEffect(() => {
-		if (!ctx.target || !popupRef.current) {
+		if (!ctx.target || !props.ref.current) {
 			if (popperRef.current) {
 				popperRef.current.destroy()
 			}
 			return
 		}
-		if (compareTargs(last_target.current, ctx.target) && popperRef.current) {
+		if (
+			compareTargs(last_target.current, ctx.target) &&
+			popperRef.current &&
+			ctx.placement === placementRef.current
+		) {
 			return
 		}
 
@@ -66,14 +75,21 @@ export function PopperPlacer(props: PropsWithChildren) {
 		if (popperRef.current) {
 			popperRef.current.destroy()
 		}
-		popperRef.current = createPopper(virtual_targ, popupRef.current, {
+		popperRef.current = createPopper(virtual_targ, props.ref.current, {
 			placement: ctx.placement,
-			modifiers: [{ name: "eventListeners", enabled: false }],
+			modifiers: [
+				{ name: "eventListeners", enabled: false },
+				{
+					name: "offset",
+					options: { offset: ctx.offset },
+				},
+			],
 		})
 		last_target.current = ctx.target
-	}, [ctx.target])
+		placementRef.current = ctx.placement
+	}, [ctx.target, ctx.placement])
 
-	return ctx.target ? <div ref={popupRef}>{props.children}</div> : null
+	return ctx.target ? <div ref={props.ref}>{props.children}</div> : null
 }
 
 function compareTargs(t?: TTargetBox, u?: TTargetBox) {

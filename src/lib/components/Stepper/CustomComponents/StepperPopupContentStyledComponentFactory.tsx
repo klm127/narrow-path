@@ -26,7 +26,7 @@ export function StepperPopupContentStyledComponentFactory<TCtx>(
 		padding: "5px",
 		pointerEvents: "auto",
 		position: "relative",
-		margin: "3px",
+		// margin: "3px",
 	})
 
 	const Title = makeComponentPart<TCtx, "h5">("h5", props.title)

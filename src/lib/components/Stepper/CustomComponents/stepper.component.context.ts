@@ -1,10 +1,26 @@
-import { createContext, useEffect, useState } from "react"
+import { createContext, useEffect, useRef, useState } from "react"
 import { StepperPopupContentDefault } from "./StepperPopupContentDefault"
 import { StepperNavButtonsDefault } from "./StepperNavButtonsDefault"
-import { TStepperContentComponent } from "./stepper.custom-components.types"
-import { useLogContextChanges } from "../../../util/useLogContextChanges"
+import {
+	TArrowComponent,
+	TStepperContentComponent,
+} from "./stepper.custom-components.types"
+import { StepperArrowDefault } from "./StepperArrowDefault"
 
-export function useStepperContentComponentContextProvider() {
+type TProps = {
+	arrowPad?: {
+		h: number
+		w: number
+	}
+}
+
+export function useStepperContentComponentContextProvider(
+	arrowPad: {
+		h: number
+		w: number
+	} = { h: 10, w: 10 },
+	popupOffset: [number, number] = [0, 10]
+) {
 	const [PopupContentComponent, setPopupContentComponent] = useState<
 		TStepperContentComponent<any>
 	>(() => StepperPopupContentDefault)
@@ -13,11 +29,22 @@ export function useStepperContentComponentContextProvider() {
 		TStepperContentComponent<any>
 	>(() => StepperNavButtonsDefault)
 
+	const [ArrowComponent, setArrowComponent] = useState<TArrowComponent<any>>(
+		() => StepperArrowDefault
+	)
+
+	const placementElement = useRef<HTMLDivElement | null>(null)
+
 	return {
 		PopupContentComponent,
 		setPopupContentComponent,
 		NavButtonsComponent,
 		setNavButtonsComponent,
+		ArrowComponent,
+		setArrowComponent,
+		placementElement,
+		arrowPad,
+		popupOffset,
 	}
 }
 

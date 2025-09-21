@@ -25,12 +25,13 @@ export function ScrollWatch(props: ScrollWatchProps) {
 				warn("ScrollWatch: No elements found for query", props.children)
 				return
 			}
+			const listen = () => ctx.update("scroll")
 			for (let e of els) {
-				e.addEventListener("scroll", ctx.update)
+				e.addEventListener("scroll", listen)
 			}
 			return () => {
 				for (let e of els) {
-					e.removeEventListener("scroll", ctx.update)
+					e.removeEventListener("scroll", listen)
 				}
 			}
 		} else {
@@ -39,9 +40,10 @@ export function ScrollWatch(props: ScrollWatchProps) {
 				warn("ScrollWatch: No element found for query", props.children)
 				return
 			}
-			el.addEventListener("scroll", ctx.update)
+			const listen = () => ctx.update("scroll")
+			el.addEventListener("scroll", listen)
 			return () => {
-				el.removeEventListener("scroll", ctx.update)
+				el.removeEventListener("scroll", listen)
 			}
 		}
 	}, [ctx.update, props.watchAll, props.children])

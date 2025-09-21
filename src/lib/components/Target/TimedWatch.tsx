@@ -19,7 +19,7 @@ export function TimedWatch(props: TimedWatchProps) {
 	}
 	useEffect(() => {
 		const interval = setInterval(() => {
-			ctx.update()
+			ctx.update("timed")
 		}, props.interval)
 		let timeout: number = undefined!
 		if (props.stopAfterMs !== undefined) {

@@ -124,6 +124,10 @@ export class Step<Ctx> {
 		return null
 	}
 
+	get has_interval() {
+		return !!this._raw.intervalWatch
+	}
+
 	get target() {
 		if (typeof this._raw.target === "object") {
 			return { ...this._raw.target }

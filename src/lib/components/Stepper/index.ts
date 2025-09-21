@@ -4,6 +4,8 @@ import { StepperNavCustom } from "./CustomComponents/StepperNavButtonsCustom"
 import { StepperPopupContentCustom } from "./CustomComponents/StepperPopupContentCustom"
 import { StepperNavButtonsStyledComponentFactory } from "./CustomComponents/StepperNavButtonsStyledComponentFactory"
 import { StepperPopupContentStyledComponentFactory } from "./CustomComponents/StepperPopupContentStyledComponentFactory"
+import { StepperArrowCustom } from "./CustomComponents/StepperArrowCustom"
+import { StepperArrowCustomStyled } from "./CustomComponents/StepperArrowCustomStyled"
 
 /**
  * Retrieve the right path stepper component. Pass your custom context type as the generic parameter. This context will be available in lifecycle methods.
@@ -43,6 +45,8 @@ export default function createStepper<Ctx>() {
 		CustomStyledPopup: StepperPopupContentStyledComponentFactory<Ctx>,
 		CustomStyledNav: StepperNavButtonsStyledComponentFactory<Ctx>,
 		_Debug: StepperDebug<Ctx>,
+		CustomArrow: StepperArrowCustom,
+		CustomStyledArrow: StepperArrowCustomStyled,
 	}) as TStepper<Ctx>
 }
 
@@ -164,5 +168,16 @@ type TStepper<Ctx> = typeof StepperBase<Ctx> & {
 	 * </Stepper>
 	 */
 	CustomStyledNav: typeof StepperNavButtonsStyledComponentFactory<Ctx>
+
+	/**
+	 * Define a custom component for the stepper arrow that points to the target element.
+	 */
+	CustomArrow: typeof StepperArrowCustom
+
+	/**
+	 * Simplified arrow styling; set a size, border, and color; get a triangle arrow pointing to the target.
+	 */
+	CustomStyledArrow: typeof StepperArrowCustomStyled
+
 	_Debug: typeof StepperDebug<Ctx>
 }

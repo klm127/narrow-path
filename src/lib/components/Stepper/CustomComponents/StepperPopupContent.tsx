@@ -1,4 +1,4 @@
-import { useContext } from "react"
+import { useContext, useEffect, useRef } from "react"
 import { StepperContext } from "../stepper.context"
 import { StepperContentComponentContext } from "./stepper.component.context"
 import { ScreenTargetsContext } from "../../Target/screenTarget.context"

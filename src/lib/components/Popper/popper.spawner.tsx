@@ -5,6 +5,7 @@ import { PopperPlacer } from "./popperPlacer"
 
 type TProps = {
 	placement: Placement
+	popperOffset?: [number, number]
 } & PropsWithChildren
 
 export function PopperSpawner(props: TProps) {

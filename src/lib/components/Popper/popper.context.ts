@@ -6,6 +6,7 @@ import { PopperPlacer } from "./popperPlacer"
 
 type TPopupProps = {
 	placement: Placement
+	popperOffset?: [number, number]
 }
 
 export function usePopperProvider(props: TPopupProps) {
@@ -18,7 +19,9 @@ export function usePopperProvider(props: TPopupProps) {
 	const { placement = "bottom-start" } = props
 	const target = target_ctx.boxes[0] || null
 
-	return { target, placement }
+	const offset = props.popperOffset || [0, 0]
+
+	return { target, placement, offset }
 }
 
 export const PopperContext = createContext<ReturnType<
