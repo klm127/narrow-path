@@ -143,7 +143,9 @@ export function Page_StepperTest() {
 					w: 20,
 					h: 20,
 				}}
-				popupOffset={[0, 40]}
+				popupOffset={[0, 20]}
+				blockOverlay
+				disallowSpotlightClicks
 			>
 				<Stepper.CustomStyledPopup
 					container={{
@@ -175,6 +177,7 @@ const Steps = [
 		content: "Top End placement",
 		target: "#target-me",
 		placement: "top-end",
+		spotLightClicks: true,
 	},
 	{
 		title: "Placement Top",
@@ -247,6 +250,7 @@ const Steps = [
 		target: "#last-x",
 		scrollWatch: "#x-div",
 		placement: "left",
+		unblockOverlay: true,
 	},
 	{
 		type: "step",

@@ -95,9 +95,12 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 									{props.overlayColor || "rgba(100,0,0,0.5)"}
 								</Overlay.Color>
 								<Overlay.Spotlights />
-								{props.blockOverlay ? (
+								{props.blockOverlay && !vals.activeStep?.unblocks_overlay ? (
 									<Overlay.ClickBlocker
-										disallowSpotlightClicks={props.disallowSpotlightClicks}
+										disallowSpotlightClicks={
+											props.disallowSpotlightClicks &&
+											!vals.activeStep?.allows_spotlight_clicks
+										}
 									/>
 								) : null}
 							</Overlay>

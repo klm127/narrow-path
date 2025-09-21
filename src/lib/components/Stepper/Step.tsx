@@ -139,6 +139,14 @@ export class Step<Ctx> {
 		return this._raw.placement || "auto"
 	}
 
+	get allows_spotlight_clicks() {
+		return !!this._raw.spotLightClicks
+	}
+
+	get unblocks_overlay() {
+		return !!this._raw.unblockOverlay
+	}
+
 	get data() {
 		return {
 			type: this._raw.type || "step",

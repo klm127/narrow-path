@@ -56,6 +56,19 @@ export type TStepRaw<CustomCtx> = {
 	 */
 	extra?: Record<string, any>
 
+	/** If true, allow clicks on the spotlight area. No effect if the overlay is clickable anyway.
+	 *
+	 * You need to set 'blockOverlay' to true on the StepperBase, and 'disallowSpotlightClicks' to true on the StepperBase, for this to have any effect; essentially it will create exceptions.
+	 */
+	spotLightClicks?: boolean
+
+	/**
+	 * If true, allow clicks on the overlay area. Default false.
+	 *
+	 * You need to set 'blockOverlay' to true on the StepperBase for this to have any effect.
+	 */
+	unblockOverlay?: boolean
+
 	/** Executes before this step is entered. Use this lifecycle to prepare the DOM so the element(s) you want to target are visible before the step is shown.
 	 *
 	 * Return 'false' to skip the step entirely, if some condition isn't met.
