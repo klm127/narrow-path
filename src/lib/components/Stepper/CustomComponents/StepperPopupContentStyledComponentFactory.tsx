@@ -1,10 +1,11 @@
-import { ComponentProps, createElement, CSSProperties } from "react"
+import { ComponentProps, createElement, CSSProperties, useMemo } from "react"
 import {
 	TStepperContentComponent,
 	TStepperContentComponentProps,
 } from "./stepper.custom-components.types"
 import { StepperPopupContentCustom } from "./StepperPopupContentCustom"
 import { makeComponentPart } from "./makeComponentPart"
+import { useFlexMemo } from "../../../util/useFlexMemo"
 
 /** Props for the styled popup content factory. */
 export type TStepperPopupContentStyledComponentFactoryProps<TCtx> = {
@@ -20,99 +21,141 @@ export type TStepperPopupContentStyledComponentFactoryProps<TCtx> = {
 export function StepperPopupContentStyledComponentFactory<TCtx>(
 	props: TStepperPopupContentStyledComponentFactoryProps<TCtx>
 ) {
-	const Container = makeComponentPart<TCtx, "div">("div", props.container, {
-		maxWidth: "400px",
-		backgroundColor: "white",
-		padding: "5px",
-		pointerEvents: "auto",
-		position: "relative",
-		// margin: "3px",
-	})
+	const containerMemo = useFlexMemo(props.container)
+	const titleMemo = useFlexMemo(props.title)
+	const descriptionMemo = useFlexMemo(props.description)
+	const waitingMemo = useFlexMemo(props.waiting)
+	const nextButtonMemo = useFlexMemo(props.nextButton)
+	const prevButtonMemo = useFlexMemo(props.prevButton)
+	const restartButtonMemo = useFlexMemo(props.restartButton)
 
-	const Title = makeComponentPart<TCtx, "h5">("h5", props.title)
+	const components = useMemo(
+		() => ({
+			Container: makeComponentPart<TCtx, "div">("div", props.container, {
+				maxWidth: "400px",
+				backgroundColor: "white",
+				padding: "5px",
+				pointerEvents: "auto",
+				position: "relative",
+				// margin: "3px",
+			}),
+			Title: makeComponentPart<TCtx, "h5">("h5", props.title),
+			Description: makeComponentPart<TCtx, "p">("p", props.description),
+			Waiting: makeComponentPart<TCtx, "div">("div", props.waiting, {
+				marginTop: "10px",
+				fontStyle: "italic",
+			}),
+			ButtonContainer: makeComponentPart<TCtx, "div">("div", {
+				display: "flex",
+				justifyContent: "center",
+				marginTop: "10px",
+			}),
 
-	const Description = makeComponentPart<TCtx, "p">("p", props.description)
+			NextButton: makeComponentPart<TCtx, "button">(
+				"button",
+				props.nextButton,
+				{
+					marginRight: "15px",
+				}
+			),
 
-	const Waiting = makeComponentPart<TCtx, "div">("div", props.waiting, {
-		marginTop: "10px",
-		fontStyle: "italic",
-	})
+			PrevButton: makeComponentPart<TCtx, "button">(
+				"button",
+				props.prevButton,
+				{
+					marginLeft: "15px",
+				}
+			),
 
-	const ButtonContainer = makeComponentPart<TCtx, "div">("div", {
-		display: "flex",
-		justifyContent: "center",
-		marginTop: "10px",
-	})
+			CloseButton: makeComponentPart<TCtx, "button">(
+				"button",
+				props.restartButton
+			),
 
-	const NextButton = makeComponentPart<TCtx, "button">(
-		"button",
-		props.nextButton,
-		{
-			marginRight: "15px",
+			Restartbutton: makeComponentPart<TCtx, "button">(
+				"button",
+				props.restartButton
+			),
+		}),
+		[
+			containerMemo,
+			titleMemo,
+			descriptionMemo,
+			waitingMemo,
+			nextButtonMemo,
+			prevButtonMemo,
+			restartButtonMemo,
+		]
+	)
+
+	const MemoizedContent = useMemo(() => {
+		return (inner_props: TStepperContentComponentProps<TCtx>) => {
+			const {
+				Container,
+				Title,
+				Description,
+				Waiting,
+				ButtonContainer,
+				NextButton,
+				PrevButton,
+				CloseButton,
+				Restartbutton,
+			} = components
+
+			return (
+				<>
+					<Container {...inner_props}>
+						<Title {...inner_props}>{inner_props.data.title}</Title>
+						<Description {...inner_props}>
+							{inner_props.data.content}
+						</Description>
+						{inner_props.stepper.waiting ? (
+							<Waiting {...inner_props}>Waiting...</Waiting>
+						) : null}
+						<ButtonContainer {...inner_props}>
+							<CloseButton
+								onClick={() => {
+									console.log("close clicked")
+									inner_props.stepper.setRunning(false)
+								}}
+								{...inner_props}
+							>
+								Close
+							</CloseButton>
+							<PrevButton
+								onClick={inner_props.stepper.prev}
+								disabled={
+									inner_props.stepper.waiting || inner_props.stepper.index === 0
+								}
+								{...inner_props}
+							>
+								Prev
+							</PrevButton>
+							<NextButton
+								disabled={
+									inner_props.stepper.waiting || inner_props.stepper.onLastStep
+								}
+								onClick={inner_props.stepper.next}
+								{...inner_props}
+							>
+								Next
+							</NextButton>
+							<Restartbutton
+								{...inner_props}
+								onClick={inner_props.stepper.restart}
+							>
+								Restart
+							</Restartbutton>
+						</ButtonContainer>
+					</Container>
+				</>
+			)
 		}
-	)
-
-	const PrevButton = makeComponentPart<TCtx, "button">(
-		"button",
-		props.prevButton,
-		{
-			marginLeft: "15px",
-		}
-	)
-
-	const CloseButton = makeComponentPart<TCtx, "button">(
-		"button",
-		props.restartButton
-	)
-
-	const Restartbutton = makeComponentPart<TCtx, "button">(
-		"button",
-		props.restartButton
-	)
+	}, [components])
 
 	return (
 		<StepperPopupContentCustom<TCtx>>
-			{(props) => {
-				return (
-					<>
-						<Container {...props}>
-							<Title {...props}>{props.data.title}</Title>
-							<Description {...props}>{props.data.content}</Description>
-							{props.stepper.waiting ? (
-								<Waiting {...props}>Waiting...</Waiting>
-							) : null}
-							<ButtonContainer {...props}>
-								<CloseButton
-									onClick={() => {
-										console.log("close clicked")
-										props.stepper.setRunning(false)
-									}}
-									{...props}
-								>
-									Close
-								</CloseButton>
-								<PrevButton
-									onClick={props.stepper.prev}
-									disabled={props.stepper.waiting || props.stepper.index === 0}
-									{...props}
-								>
-									Prev
-								</PrevButton>
-								<NextButton
-									disabled={props.stepper.waiting || props.stepper.onLastStep}
-									onClick={props.stepper.next}
-									{...props}
-								>
-									Next
-								</NextButton>
-								<Restartbutton {...props} onClick={props.stepper.restart}>
-									Restart
-								</Restartbutton>
-							</ButtonContainer>
-						</Container>
-					</>
-				)
-			}}
+			{MemoizedContent}
 		</StepperPopupContentCustom>
 	)
 }

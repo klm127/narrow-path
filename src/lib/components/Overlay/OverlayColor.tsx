@@ -14,6 +14,7 @@ export function OverlayColor(props: TOverlayColorProps) {
 
 		const draw: TOverlayDrawingFunction = (ctx) => {
 			ctx.fillStyle = color
+
 			ctx.fillRect(0, 0, window.innerWidth, window.innerHeight)
 		}
 		ctx.addDrawingFunction(draw)

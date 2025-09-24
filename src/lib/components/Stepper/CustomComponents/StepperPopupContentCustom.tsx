@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react"
+import { useContext, useEffect, useRef } from "react"
 import { StepperContentComponentContext } from "./stepper.component.context"
 import { TStepperContentComponent } from "./stepper.custom-components.types"
 

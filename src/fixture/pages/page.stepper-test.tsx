@@ -146,6 +146,7 @@ export function Page_StepperTest() {
 				popupOffset={[0, 20]}
 				blockOverlay
 				disallowSpotlightClicks
+				spotLightPadding={10}
 			>
 				<Stepper.CustomStyledPopup
 					container={{
@@ -154,6 +155,7 @@ export function Page_StepperTest() {
 						border: "1px solid black",
 					}}
 				/>
+				{/* <Stepper.CustomPopup>{StaticComponent}</Stepper.CustomPopup> */}
 				<Stepper.CustomStyledArrow
 					backgroundColor="black"
 					border={"1px solid black"}
@@ -166,6 +168,8 @@ export function Page_StepperTest() {
 		</>
 	)
 }
+
+const StaticComponent = () => <div>static test</div>
 
 const Steps = [
 	{
@@ -244,26 +248,28 @@ const Steps = [
 		},
 	},
 	{
+		type: "group-state",
+		step_defaults: {
+			placement: "top",
+			title: "Title set by group state!",
+		},
+	},
+	{
 		type: "step",
-		title: "Scroll Watch",
 		content: "Scroll in the container and the popup will move.",
 		target: "#last-x",
 		scrollWatch: "#x-div",
-		placement: "left",
 		unblockOverlay: true,
 	},
 	{
 		type: "step",
 		custom_id: "movers",
-		title: "Follow Movers",
 		content: "Follow elements as they move.",
 		target: "#side-moving",
-		placement: "bottom",
 		intervalWatch: true,
 	},
 	{
 		type: "step",
-		title: "Wait for state change",
 		content: "Waits for content to appear before showing",
 		target: "#div-content",
 		onBeforeEnter: async (props) => {

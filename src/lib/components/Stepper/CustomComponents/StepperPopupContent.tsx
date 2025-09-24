@@ -1,7 +1,11 @@
-import { useContext, useEffect, useRef } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import { StepperContext } from "../stepper.context"
 import { StepperContentComponentContext } from "./stepper.component.context"
 import { ScreenTargetsContext } from "../../Target/screenTarget.context"
+import {
+	useLogChanges,
+	useLogContextChanges,
+} from "../../../util/useLogContextChanges"
 
 export function StepperPopupContent() {
 	const stpper_ctx = useContext(StepperContext)
@@ -29,7 +33,7 @@ export function StepperPopupContent() {
 		<component_ctx.PopupContentComponent
 			custom_ctx={stpper_ctx.ctx}
 			stepper={stpper_ctx}
-			data={stpper_ctx.activeStep?.data}
+			data={stpper_ctx.activeStep.data}
 			target={targ_ctx.boxes[0]}
 		/>
 	)

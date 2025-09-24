@@ -1,4 +1,4 @@
-import { createContext, useEffect, useRef, useState } from "react"
+import { createContext, useEffect, useMemo, useRef, useState } from "react"
 import { StepperPopupContentDefault } from "./StepperPopupContentDefault"
 import { StepperNavButtonsDefault } from "./StepperNavButtonsDefault"
 import {
@@ -15,11 +15,11 @@ type TProps = {
 }
 
 export function useStepperContentComponentContextProvider(
-	arrowPad: {
+	arrowPadProp: {
 		h: number
 		w: number
 	} = { h: 10, w: 10 },
-	popupOffset: [number, number] = [0, 10]
+	popupOffsetProp: [number, number] = [0, 10]
 ) {
 	const [PopupContentComponent, setPopupContentComponent] = useState<
 		TStepperContentComponent<any>
@@ -34,6 +34,13 @@ export function useStepperContentComponentContextProvider(
 	)
 
 	const placementElement = useRef<HTMLDivElement | null>(null)
+
+	const arrowPad = useMemo(() => arrowPadProp, [arrowPadProp.h, arrowPadProp.w])
+
+	const popupOffset = useMemo(
+		() => popupOffsetProp,
+		[popupOffsetProp[0], popupOffsetProp[1]]
+	)
 
 	return {
 		PopupContentComponent,

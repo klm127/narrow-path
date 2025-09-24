@@ -38,6 +38,9 @@ const Target = Object.assign(TargetDefault, {
 
 	/** More performance-intensive, but useful for tracking animations. Updates every N milliseconds. */
 	TimedWatch: TimedWatch,
+
+	/** Internal */
+	QueriedArea: TargetExplicitQueriedCorneredArea,
 })
 
 export default Target
@@ -232,5 +235,96 @@ function TargetCorneredArea(props: PropsWithChildren) {
 				document.body
 			)}
 		</>
+	)
+}
+
+type TExplicitProps = {
+	topLeft: string
+	bottomRight: string
+}
+function TargetExplicitQueriedCorneredArea(props: TExplicitProps) {
+	const parentCtx = useContext(ScreenTargetsContext)
+
+	if (!parentCtx) {
+		throw new Error("Target.Area must be used within a Target context.")
+	}
+
+	const { warn } = useContext(WarningContext)
+
+	const ref = useRef<HTMLDivElement | null>(null)
+
+	const [zone, setZone] = useState<{
+		left: number
+		top: number
+		width: number
+		height: number
+	}>()
+
+	useEffect(() => {
+		const tl_el = document.querySelector<HTMLElement>(props.topLeft)
+		if (!tl_el) {
+			warn(`No element found for area top left selector: ${props.topLeft}`)
+			return
+		}
+		const br_el = document.querySelector<HTMLElement>(props.bottomRight)
+		if (!br_el) {
+			warn(
+				`No element found for area bottom right selector: ${props.bottomRight}`
+			)
+			return
+		}
+		const bb_tl = tl_el.getBoundingClientRect()
+		const bb_br = br_el.getBoundingClientRect()
+
+		const tlx = bb_tl.x
+		const tly = bb_tl.y
+
+		const width = bb_br.x + bb_br.width - bb_tl.x
+		const height = bb_br.y + bb_br.height - bb_tl.y
+
+		setZone((old) => {
+			if (
+				old &&
+				old.top === tly &&
+				old.left === tlx &&
+				old.width === width &&
+				old.height === height
+			) {
+				return old
+			}
+			return {
+				left: tlx,
+				top: tly,
+				width: width,
+				height: height,
+			}
+		})
+	}, [props.topLeft, props.bottomRight])
+
+	useEffect(() => {
+		if (!zone) return
+		const getEl = () => ref.current as HTMLElement
+		parentCtx.addTarget(getEl)
+		return () => parentCtx.removeTarget(getEl)
+	}, [zone, parentCtx.addTarget, parentCtx.removeTarget])
+
+	return createPortal(
+		zone ? (
+			<div
+				style={{
+					position: "fixed",
+					left: zone.left,
+					top: zone.top,
+					width: zone.width,
+					height: zone.height,
+					pointerEvents: "none",
+					visibility: "hidden",
+				}}
+				ref={ref}
+			></div>
+		) : (
+			<></>
+		),
+		document.body
 	)
 }

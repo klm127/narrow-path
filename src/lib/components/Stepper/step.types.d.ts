@@ -41,6 +41,12 @@ export type TStepRaw<CustomCtx> = {
 	 */
 	placement?: Placement
 
+	/** By default, the targetted element (if any), will be scrolled into view on the page. If an area, the topLeft element will be scrolled to. */
+	disableScrollIntoView?: boolean
+
+	/** Defaults to 'smooth' */
+	scrollBehavior?: ScrollBehavior
+
 	/**
 	 * Selectors for elements to scroll watch; step position will be updated when these elements scroll.
 	 */
@@ -93,6 +99,9 @@ export type TStepRaw<CustomCtx> = {
  */
 export type TStepGroupState<TCustomCtx> = {
 	type: "group-state"
+
+	/** Add any step defaults you would like to apply, such as 'placement', here. These will be applied to all steps in the group, when they don't have values explicitly defined. */
+	step_defaults?: Partial<Omit<TStepRaw<TCustomCtx>, "type" | "custom_id">>
 
 	/**
 	 * Executes before entry into each step in the group.

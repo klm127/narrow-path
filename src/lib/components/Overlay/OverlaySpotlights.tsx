@@ -2,10 +2,18 @@ import { useContext, useEffect, useState } from "react"
 import { ScreenTargetsContext } from "../Target/screenTarget.context"
 import { OverlayContext, TOverlayDrawingFunction } from "./overlay.context"
 
+type TProps = {
+	/** Default 0 */
+	padding?: number
+}
+
 /** Draws holes and attaches handlers for each target. Must have access to a ScreenTargetsContext. */
-export function OverlaySpotlights() {
+export function OverlaySpotlights(props: TProps) {
 	const targets = useContext(ScreenTargetsContext)
 	const overlay = useContext(OverlayContext)
+
+	const { padding = 0 } = props
+	const half_pad = padding / 2
 
 	/** clear rects for the overlay holes */
 	useEffect(() => {
@@ -13,8 +21,12 @@ export function OverlaySpotlights() {
 
 		const draw: TOverlayDrawingFunction = (ctx) => {
 			for (let b of targets.boxes) {
-				// console.log("target bbox", b)
-				ctx.clearRect(b.x, b.y, b.width, b.height)
+				ctx.clearRect(
+					b.x - half_pad,
+					b.y - half_pad,
+					b.width + padding,
+					b.height + padding
+				)
 			}
 		}
 

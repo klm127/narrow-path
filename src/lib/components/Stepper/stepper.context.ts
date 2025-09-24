@@ -13,6 +13,7 @@ import { TValidStepEntry } from "./step.types"
 import { prepareSteps } from "./prepareSteps"
 import { Step } from "./Step"
 import { WarningContext } from "../contexts/warning.context"
+import { useLogChanges } from "../../util/useLogContextChanges"
 
 type useStepperProps<Ctx> = {
 	ctx: Ctx
@@ -20,9 +21,6 @@ type useStepperProps<Ctx> = {
 }
 
 export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
-	const ctxRef = useRef(props.ctx)
-	ctxRef.current = props.ctx
-
 	const { warn } = useContext(WarningContext)
 
 	const [running, setRunning] = useState(false)
@@ -58,7 +56,7 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 
 		// before enter on new step
 		setWaiting(true)
-		const canEnter = await new_step.onBeforeEnter({ ctx: ctxRef.current })
+		const canEnter = await new_step.onBeforeEnter({ ctx: props.ctx })
 		setWaiting(false)
 		if (canEnter === false) {
 			warn(`Step ${index} prevented from entering.`)
@@ -71,9 +69,9 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 			}
 			return
 		}
-		await activeStep.onBeforeExit({ ctx: ctxRef.current })
-		await activeStep.onAfterExit({ ctx: ctxRef.current })
-		await new_step.onAfterEnter({ ctx: ctxRef.current })
+		await activeStep.onBeforeExit({ ctx: props.ctx })
+		await activeStep.onAfterExit({ ctx: props.ctx })
+		await new_step.onAfterEnter({ ctx: props.ctx })
 		setActiveStep(new_step)
 	}, [activeStep, prepared.steps, warn, index, setWaiting])
 
@@ -82,20 +80,23 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 	}, [index, changeStep])
 
 	const next = useCallback(() => {
-		if (activeStep.next) {
-			setIndex(activeStep.next.index)
-		} else {
-			setRunning(false)
-		}
-	}, [activeStep, setRunning])
+		setIndex((i) => {
+			if (i < prepared.steps.length - 1) {
+				return i + 1
+			} else {
+				return i
+			}
+		})
+	}, [prepared.steps.length])
 
 	const prev = useCallback(() => {
-		if (activeStep.prev) {
-			setIndex(activeStep.prev.index)
-		} else {
-			setRunning(false)
-		}
-	}, [activeStep, setRunning])
+		setIndex((i) => {
+			if (i > 0) {
+				return i - 1
+			}
+			return i
+		})
+	}, [prepared.steps.length])
 
 	const goto = useCallback(
 		(id: string) => {
@@ -140,7 +141,7 @@ export function useStepperProvider<Ctx>(props: useStepperProps<Ctx>) {
 		/** Start the stepper from the beginning. */
 		restart,
 		/** Your custom context. */
-		ctx: ctxRef.current,
+		ctx: props.ctx,
 		/** Whether the stepper is on the last step. */
 		onLastStep,
 		/** Whether the stepper is waiting for 'onBeforeEnter' */

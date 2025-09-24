@@ -4,6 +4,7 @@ import {
 	useEffect,
 	useMemo,
 	useRef,
+	useState,
 } from "react"
 import { useOverlayProvider } from "./overlay.context"
 import { OverlayContext } from "./overlay.context"
@@ -16,22 +17,49 @@ export function OverlayBase(props: PropsWithChildren) {
 
 	const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
+	const [dimensions, setDimensions] = useState({
+		width: window.innerWidth,
+		height: window.innerHeight,
+	})
+
+	useEffect(() => {
+		const updateDimensions = () => {
+			setDimensions({
+				width: window.visualViewport?.width || window.innerWidth,
+				height: window.visualViewport?.height || window.innerHeight,
+			})
+		}
+
+		window.addEventListener("resize", updateDimensions)
+		if (window.visualViewport) {
+			window.visualViewport.addEventListener("resize", updateDimensions)
+		}
+		return () => {
+			window.removeEventListener("resize", updateDimensions)
+			window.visualViewport?.removeEventListener("resize", updateDimensions)
+		}
+	}, [])
+
 	useEffect(() => {
 		if (!canvasRef.current) return
-		ctx_vals.setCtx2d(canvasRef.current.getContext("2d"))
-	}, [canvasRef.current])
+		const c2d = canvasRef.current.getContext("2d")!
+		c2d.setTransform(1, 0, 0, 1, 0, 0)
+		const dpr = window.devicePixelRatio || 1
+		c2d.scale(dpr, dpr)
+		ctx_vals.setCtx2d(c2d)
+	}, [canvasRef.current, dimensions])
 
 	const portalContent = (
 		<OverlayContext.Provider value={ctx_vals}>
 			<canvas
-				width={window.innerWidth}
-				height={window.innerHeight}
+				width={dimensions.width * (window.devicePixelRatio || 1)}
+				height={dimensions.height * (window.devicePixelRatio || 1)}
 				style={{
 					position: "fixed",
 					top: 0,
 					left: 0,
-					width: "100vw",
-					height: "100vh",
+					width: dimensions.width + "px",
+					height: dimensions.height + "px",
 					pointerEvents: "none",
 					zIndex: z - 1,
 				}}

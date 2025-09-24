@@ -1,5 +1,5 @@
 import { Step } from "./Step"
-import { TCBProps, TStepGroupState } from "./step.types"
+import { TCBProps, TStepGroupState, TStepRaw } from "./step.types"
 
 export class StepGroupState<Ctx> {
 	private _first: Step<Ctx> | undefined
@@ -12,6 +12,14 @@ export class StepGroupState<Ctx> {
 
 	constructor(raw: TStepGroupState<Ctx>) {
 		this._raw = raw
+	}
+
+	get step_defaults(): Partial<Omit<TStepRaw<Ctx>, "type" | "custom_id">> {
+		if (this._raw.step_defaults) {
+			return { ...this._raw.step_defaults }
+		} else {
+			return {}
+		}
 	}
 
 	async onBeforeEnterEach(props: TCBProps<Ctx>, step: Step<Ctx>) {

@@ -42,6 +42,9 @@ export type TStepperBaseProps<Ctx> = {
 	/** Set Popper offset. Defaults to [0, 10] */
 	popupOffset?: [number, number]
 
+	/** Set a pad area for the spotlight. Defaults to 0. Visual effect only, for the overlay; doesn't affect click blocker. */
+	spotLightPadding?: number
+
 	/** Move arrow positioner slightly so that when it's on the edge, it pads in */
 	arrowPad?: {
 		h: number
@@ -54,6 +57,10 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 		steps: props.steps,
 		ctx: props.context,
 	})
+
+	const memoizedStepperVals = useMemo(() => {
+		return vals
+	}, Object.values(vals))
 
 	const z_vals = useZIndexProvider({
 		zIndex: props.zIndex || 1000,
@@ -85,16 +92,15 @@ export function StepperBase<Ctx>(props: TStepperBaseProps<Ctx>) {
 			<StepperContentComponentContext.Provider
 				value={customContentComponentCtx_vals}
 			>
-				<StepperContext.Provider value={vals as any}>
+				<StepperContext.Provider value={memoizedStepperVals as any}>
 					{vals.running ? (
 						<Target>
-							{props.children}
 							<StepperTargeter />
 							<Overlay>
 								<Overlay.Color>
 									{props.overlayColor || "rgba(100,0,0,0.5)"}
 								</Overlay.Color>
-								<Overlay.Spotlights />
+								<Overlay.Spotlights padding={props.spotLightPadding} />
 								{props.blockOverlay && !vals.activeStep?.unblocks_overlay ? (
 									<Overlay.ClickBlocker
 										disallowSpotlightClicks={
